@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where In The Honeymoon Are The Babickes?</title>
+<meta property="og:title" content="Where In The Honeymoon Are The Babickes?">
+<meta property="og:description" content="Follow Mark &amp; Katie live · Dec 19 – Jan 2">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://markbabicke.github.io/where-are-the-babickes/">
+<meta property="og:image" content="https://markbabicke.github.io/where-are-the-babickes/thumb.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="A playful illustrated travel map that follows a honeymoon through Europe in real time, with cartoon avatars of the couple in painted storybook city scenes and trains, planes and cars traveling between cities on illustrated maps. Family can see where the couple should be right now from the itinerary, replay any day with a timeline, and see special-day celebrations, snow effects and a dark night theme. It resembles a social friend-location map crossed with a storybook travel game.">
+<style>
+@font-face{font-family:Fredoka;font-weight:500;font-display:swap;src:url(fonts/fredoka-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:Fredoka;font-weight:600;font-display:swap;src:url(fonts/fredoka-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Fredoka;font-weight:700;font-display:swap;src:url(fonts/fredoka-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Pacifico;font-display:swap;src:url(fonts/pacifico-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'DM Sans';font-weight:400 500;font-display:swap;src:url(fonts/dm-sans-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'DM Sans';font-weight:700;font-display:swap;src:url(fonts/dm-sans-latin-700-normal.woff2) format('woff2')}
+:root{color-scheme:light dark;--bg:light-dark(#e9e2d6,#141933);--wine:#7a2e3a;--ink:#2c2a3a;--sub:#6b6477;--paper:#fffdf8;--line:#efe5d3}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);font:15px/1.4 'DM Sans',system-ui,sans-serif;color:var(--ink);overflow:hidden;display:grid;place-items:center}
+button{font:inherit;cursor:pointer;border:0}
+button:focus-visible,input:focus-visible{outline:3px solid #f2c14e;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#app{position:relative;width:100vw;height:100dvh;overflow:hidden;background:#f6efe6}
+@media (min-width:520px){#app{width:430px;height:min(100dvh - 32px,930px);border-radius:34px;box-shadow:0 30px 70px rgba(20,20,40,.35)}}
+#stage{position:absolute;inset:0;width:100%;height:100%;background:#e9e1d2}#app.night #stage{background:#1a2040}
+#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.top{position:absolute;top:0;left:0;right:0;z-index:5;padding:14px 12px 18px;background:linear-gradient(#fbf6ecf2 78%,#fbf6ec00)}
+h1{margin:0;font:400 17px/1.25 Pacifico,cursive;color:var(--wine);text-align:center;text-shadow:0 2px 0 #f1d9b8}
+h1 b{display:block;font-weight:400;font-size:25px;background:linear-gradient(90deg,#b8403f,#d9607a 50%,#2f6b4f);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 2px 0 #f1d9b8)}
+.chips{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:6px}
+.chip{background:#fff;border:1.5px solid #e6dcc8;border-radius:14px;padding:4px 9px;font-size:11px;line-height:1.25;color:#4a4458}
+.chip b{display:block;font:600 14px Fredoka,sans-serif;color:var(--ink)}
+.chip.r{text-align:right}.chip.day b{color:#fff}.chip.day span{color:#f6d9de}.chip.day{background:var(--wine);border-color:var(--wine);color:#fff;text-align:center;font:600 12px/1.15 Fredoka,sans-serif}
+.banner{position:absolute;left:12px;right:12px;top:124px;z-index:6;border-radius:16px;padding:7px 12px;text-align:center;font:600 15.5px Fredoka,sans-serif;color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.18)}
+.row2{position:absolute;left:12px;right:12px;z-index:6;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;pointer-events:none}.row2>span:nth-child(2){flex:1}
+.pill{pointer-events:auto;background:rgba(255,255,255,.93);border-radius:12px;padding:5px 10px;font:600 12px Fredoka,sans-serif;color:#3d4a5e;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+#music{min-height:32px;background:#fff;color:var(--wine)}#music.on{background:var(--wine);color:#fff}
+.card{position:absolute;left:10px;right:10px;bottom:106px;z-index:6;background:var(--paper);border-radius:22px;padding:12px 15px 11px;box-shadow:0 8px 24px rgba(30,20,40,.25);border:1.5px solid var(--line)}
+.lbl{font-size:10px;letter-spacing:.8px;text-transform:uppercase;color:#a08f78;font-weight:700}
+#now{font:600 18px/1.2 Fredoka,sans-serif;margin:1px 0 0}
+#place{font-size:12.5px;color:var(--sub)}
+.bar{height:7px;background:#eee4d2;border-radius:6px;margin-top:7px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#c9a24a,var(--wine))}
+.prog{display:flex;justify-content:space-between;font-size:10.5px;color:#8a8090;margin-top:3px}
+.next{display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding-top:8px;border-top:1px dashed #e3d8c4;font-size:12.5px;gap:8px}
+#cd{background:#eef4f8;color:#2f5e7a;border-radius:10px;padding:4px 8px;font:600 12.5px Fredoka,sans-serif;white-space:nowrap}
+#cdmin{position:absolute;left:14px;top:-15px;background:var(--wine);color:#fff;font:700 11px 'DM Sans';border-radius:12px;padding:5px 11px;min-height:28px;box-shadow:0 3px 8px rgba(0,0,0,.2)}#app.night #cdmin{background:#c9902e}
+#live{position:absolute;right:14px;top:-15px;background:#d94a4a;color:#fff;font:700 11px 'DM Sans';border-radius:12px;padding:5px 11px;min-height:28px;box-shadow:0 3px 8px rgba(0,0,0,.2)}
+#live.off{background:#fff;color:var(--wine);border:1.5px solid var(--wine)}
+.acts{display:flex;gap:6px;margin-top:9px}
+.slimbar{display:none;position:absolute;left:14px;right:14px;bottom:5px;height:3px;border-radius:2px;background:#eee4d2;overflow:hidden}.slimbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#c9a24a,var(--wine))}.card.min .slimbar{display:block}
+.iconb{pointer-events:auto;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.93);display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.15);color:var(--wine)}#app.night .iconb{background:rgba(31,39,80,.93);color:#e8ebff}.rgrp{display:flex;gap:6px;align-items:center}
+.card.min{padding:14px 15px 12px}.card.min #tag,.card.min #place,.card.min #progw,.card.min .next,.card.min .acts,.card.min #bigcd{display:none!important}
+.card.min #now{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:0}
+#mini{display:none;font:600 12.5px Fredoka,sans-serif;color:#2f5e7a;margin-left:6px}.card.min #mini{display:inline}
+.card.min .minrow{display:flex;align-items:baseline;justify-content:space-between;gap:6px}
+#bigcd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}
+#bigcd div{background:linear-gradient(#fff,#fbeef0);border:1.5px solid #f0d6dc;border-radius:12px;text-align:center;padding:5px 0 4px}
+#bigcd b{display:block;font:600 24px/1.1 Fredoka,sans-serif;color:var(--wine);font-variant-numeric:tabular-nums}#bigcd span{font-size:10px;color:var(--sub);text-transform:uppercase;letter-spacing:.6px}
+#app.night #bigcd div{background:linear-gradient(#fff,#f3ecff)}
+.acts button{flex:1;min-height:34px;border-radius:11px;background:#f6efe2;color:var(--wine);font:600 12.5px Fredoka,sans-serif}
+.scrub{position:absolute;left:0;right:0;bottom:0;height:100px;background:#fff;z-index:7;border-top:1.5px solid var(--line);padding:4px 8px 0}
+.dwrap{display:flex;align-items:center;gap:2px}.dwrap .days{flex:1}
+.arr{flex:0 0 26px;height:44px;border-radius:10px;background:#f6efe2;color:var(--wine);font:700 22px/1 Fredoka,sans-serif;padding:0}#app.night .arr{background:#222a55;color:#e8ebff}.arr:disabled{opacity:.3}
+.days{display:flex;gap:5px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px 2px 2px;scroll-behavior:smooth}
+.days::-webkit-scrollbar{display:none}
+.d{flex:0 0 auto;width:42px;height:44px;border-radius:12px;background:#f6efe2;font-size:9.5px;text-align:center;color:#6b6477;position:relative;scroll-snap-align:center;padding-top:3px}
+.d b{display:block;font:600 15px Fredoka,sans-serif;color:var(--ink)}
+.d.on{background:var(--wine);color:#f6d9de}.d.on b{color:#fff}.d.today::after{content:'';position:absolute;bottom:3px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#d94a4a}
+.d i{position:absolute;top:-7px;right:-5px;font-style:normal;font-size:12px}
+.d.lock{opacity:.38;cursor:not-allowed}.d.lock::before{content:'🔒';position:absolute;bottom:-1px;right:-1px;font-size:9px}
+#slider{display:block;width:100%;margin:0 0 4px;height:36px;background:none;-webkit-appearance:none;appearance:none;touch-action:none;cursor:pointer}
+#slider::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:#eadfcb}
+#slider::-moz-range-track{height:8px;border-radius:4px;background:#eadfcb}
+#slider::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-10px;border-radius:50%;background:var(--wine);border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+#slider::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--wine);border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+#slider:focus-visible{outline:2px solid var(--wine);outline-offset:2px;border-radius:6px}
+.unlock{position:absolute;z-index:8;width:0;height:0;pointer-events:none}
+.unlock .flash{position:absolute;left:-90px;top:-130px;width:180px;height:260px;border-radius:50%;background:radial-gradient(#fff6c8,rgba(255,215,90,.55) 40%,rgba(255,200,60,0) 70%);animation:uflash 1.1s ease-out forwards}
+.unlock b{position:absolute;left:0;top:0;font-size:var(--s);color:#ffd54a;text-shadow:0 0 6px #fff3a0,0 0 2px #c98a00;transform:translate(-50%,-50%) scale(.2);opacity:0;animation:uspark 1.6s ease-out forwards}
+.unlock em{position:absolute;left:0;top:-150px;transform:translateX(-50%);white-space:nowrap;font:700 15px Fredoka,sans-serif;font-style:normal;color:#6b4a00;background:linear-gradient(90deg,#ffe27a,#ffc93c);padding:6px 14px;border-radius:999px;box-shadow:0 4px 14px rgba(160,110,0,.35);animation:ubadge 2.5s ease-out forwards}
+@keyframes uflash{0%{opacity:0;transform:scale(.4)}25%{opacity:1}100%{opacity:0;transform:scale(1.25)}}
+@keyframes uspark{0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}20%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1) rotate(90deg)}}
+@keyframes ubadge{0%{opacity:0;transform:translateX(-50%) scale(.6)}15%{opacity:1;transform:translateX(-50%) scale(1.08)}25%{transform:translateX(-50%) scale(1)}80%{opacity:1}100%{opacity:0}}
+.sheet{position:absolute;inset:0;z-index:20;background:rgba(20,18,35,.45);display:none;align-items:flex-end}
+.sheet.open{display:flex}
+.panel{background:var(--paper);width:100%;max-height:78%;overflow:auto;border-radius:24px 24px 0 0;padding:16px 16px 22px}
+.panel h2{margin:0 0 10px;font:600 19px Fredoka,sans-serif;color:var(--wine);display:flex;justify-content:space-between;align-items:center}
+.panel h2 button{background:#f6efe2;color:var(--wine);border-radius:50%;width:36px;height:36px;font-size:18px}
+.ev{display:grid;grid-template-columns:62px 1fr;gap:8px;padding:9px 6px;border-bottom:1px dashed #eadfcb;text-align:left;background:none;width:100%;color:var(--ink)}
+.ev .t{font:600 13px Fredoka,sans-serif;color:var(--wine)}.ev small{display:block;color:var(--sub);font-size:12px}
+.ev.cur{background:#fbeef0;border-radius:12px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.stat{background:#f6efe2;border-radius:14px;padding:10px 12px}.stat b{display:block;font:600 24px Fredoka,sans-serif;color:var(--wine)}.stat span{font-size:12px;color:var(--sub)}
+.note{font-size:11.5px;color:var(--sub);margin-top:10px}
+#end{position:absolute;inset:0;z-index:15;background:radial-gradient(circle at 50% 20%,#fff1f5,#fbf6ec 60%);overflow:auto;display:flex;align-items:flex-start;justify-content:center}
+#end[hidden]{display:none}
+.endin{width:100%;max-width:420px;padding:56px 18px 28px;text-align:center}
+.e1{margin:0;font:400 34px/1.15 Pacifico,cursive;background:linear-gradient(90deg,#b8403f,#d9607a 50%,#c9902e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.e2{margin:10px 0 0;font:600 18px/1.3 Fredoka,sans-serif;color:var(--wine)}.e3{margin:6px 0 18px;font:400 16px Pacifico,cursive;color:#c45f7a}
+.estats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;text-align:left}
+.estats .big{grid-column:1/-1;text-align:center;background:var(--wine);color:#fff}.estats .big b{color:#fff;font-size:34px}.estats .big span{color:#f6d9de}
+.ebtns{display:flex;gap:8px;margin-top:16px}.ebtns button{flex:1;min-height:44px;border-radius:14px;background:var(--wine);color:#fff;font:600 14px Fredoka,sans-serif}.ebtns button+button{background:#f6efe2;color:var(--wine)}
+.efun{grid-column:1/-1;margin:14px 0 2px;text-align:center;font:400 20px Pacifico,cursive;color:#c45f7a}.stat.fun{background:#fbeef0}.stat.fun b{font-size:22px}
+.elink{margin-top:12px;background:none;color:var(--sub);text-decoration:underline;min-height:40px;font-size:13px}
+/* night theme */
+#app.night .top{background:linear-gradient(#0e1430f2 78%,#0e143000)}
+#app.night h1{color:#f6e9ff;text-shadow:0 2px 0 #3a2f6a}#app.night h1 b{background:linear-gradient(90deg,#ffd166,#ff7aa8,#7ad7ff);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 2px 0 #3a2f6a)}
+#app.night .chip{background:#1f2750;border-color:#3a4380;color:#c9d0f0}#app.night .chip b{color:#fff}#app.night .chip.day{background:#c9902e;border-color:#c9902e}
+#app.night .scrub{background:#151b3d;border-color:#2b3366}#app.night .d{background:#222a55;color:#9aa3d0}#app.night .d b{color:#e8ebff}#app.night .d.on{background:#c9902e}
+#app.night .pill{background:rgba(31,39,80,.93);color:#e8ebff}#app.night #music.on{background:#c9902e}
+#app.night #slider::-webkit-slider-runnable-track{background:#2b3366}#app.night #slider::-moz-range-track{background:#2b3366}#app.night #slider::-webkit-slider-thumb{background:#c9902e}#app.night #slider::-moz-range-thumb{background:#c9902e}
+.zz{font:700 20px Fredoka,sans-serif;fill:#fff;paint-order:stroke;stroke:#3a2f6a;stroke-width:4px;animation:zz 3s infinite}
+.zz:nth-child(2){animation-delay:1s}.zz:nth-child(3){animation-delay:2s}
+@keyframes zz{0%{opacity:.5;transform:translate(0,0)}40%{opacity:1}100%{opacity:.35;transform:translate(10px,-18px)}}
+.glow{animation:glow 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes glow{50%{opacity:.7;transform:scale(1.12)}}
+.bob{animation:bob 1.6s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-3px)}}
+</style>
+<div id="app">
+ <svg id="stage" viewBox="0 0 366 776" preserveAspectRatio="xMidYMid slice" aria-label="Illustrated map showing where Mark and Katie are">
+  <defs id="defs"></defs><g id="bg"></g><g id="dark"></g><g id="route"></g><g id="actors"></g>
+ </svg>
+ <canvas id="fx"></canvas>
+ <header class="top">
+  <h1>Where In The Honeymoon<b>Are The Babickes?</b></h1>
+  <div class="chips"><div class="chip"><b id="lt">--</b><span id="lz">their time</span></div><div class="chip r day" id="dayn"><b id="wd">--</b><span id="dd"></span></div></div>
+ </header>
+ <div class="banner" id="banner" hidden></div>
+ <div class="row2" id="row2"><span></span><span></span><div class="rgrp"><button class="pill" id="music" hidden></button><button class="iconb" id="bsched2" aria-label="Day schedule" title="Day schedule"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></button><button class="iconb" id="bstats2" aria-label="Trip stats" title="Trip stats"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 20V11M12 20V5M19 20v-6"/></svg></button></div></div>
+ <section class="card" aria-live="polite">
+  <button id="live">● LIVE</button><button id="cdmin" hidden aria-expanded="true">– Minimize</button><div class="slimbar"><i id="sbar"></i></div>
+  <div class="lbl" id="tag">Right now</div><div class="minrow"><div id="now">Loading…</div><span id="mini"></span></div><div id="place"></div>
+  <div id="bigcd" hidden></div><div id="progw" hidden><div class="bar"><i id="bar"></i></div><div class="prog"><span id="p0"></span><span id="pp"></span><span id="p1"></span></div></div>
+  <div class="next"><span><span class="lbl">Next</span><br><b id="nx"></b> <span id="nxt"></span></span><span id="cd"></span></div>
+  <div class="acts"><button id="bsched">Day schedule</button><button id="bstats">Trip stats</button><button id="brecap" hidden>Whole trip</button></div>
+ </section>
+ <nav class="scrub" aria-label="Replay a moment"><input type="range" id="slider" min="0" max="1439" step="5" aria-label="Time of day"><div class="dwrap"><button class="arr" id="dl" aria-label="Earlier days">‹</button><div class="days" id="days"></div><button class="arr" id="dr" aria-label="Later days">›</button></div></nav>
+ <section id="end" hidden aria-label="Thanks for tagging along">
+  <div class="endin"><p class="e1">Thanks for Tagging Along!</p><p class="e2">We Love You All, And Thanks For Celebrating Us!</p><p class="e3">Love, Mark &amp; Katie</p>
+  <div class="estats" id="estats"></div>
+  <div class="ebtns"><button id="erelive">Relive the trip</button><button id="eroute">See the whole route</button></div><button id="eclose" class="elink">Back to the map</button></div>
+ </section>
+ <div class="sheet" id="sheet"><div class="panel" role="dialog" aria-modal="true"><h2><span id="shT"></span><button id="shX" aria-label="Close">×</button></h2><div id="shB"></div></div></div>
+</div>
+<script id="geo" type="application/json">{"legs": {"ord-vie": {"view": "atlantic", "mode": "plane", "pts": [[18.3, 333.7], [23.6, 330.4], [28.8, 327.1], [34.0, 323.9], [39.3, 320.9], [44.6, 317.9], [49.8, 315.1], [55.1, 312.3], [60.4, 309.7], [65.7, 307.1], [71.0, 304.7], [76.3, 302.3], [81.6, 300.1], [86.9, 297.9], [92.2, 295.9], [97.6, 294.0], [102.9, 292.1], [108.2, 290.4], [113.6, 288.8], [119.0, 287.2], [124.3, 285.8], [129.7, 284.5], [135.1, 283.2], [140.5, 282.1], [145.8, 281.1], [151.2, 280.2], [156.6, 279.3], [162.1, 278.6], [167.5, 278.0], [172.9, 277.5], [178.3, 277.1], [183.8, 276.7], [189.2, 276.5], [194.7, 276.4], [200.1, 276.4], [205.6, 276.5], [211.1, 276.7], [216.6, 277.0], [222.0, 277.4], [227.5, 277.9], [233.0, 278.5], [238.6, 279.2], [244.1, 280.0], [249.6, 280.9], [255.1, 281.9], [260.7, 283.0], [266.2, 284.2], [271.7, 285.5], [277.3, 286.9], [282.9, 288.4], [288.4, 290.0], [294.0, 291.7], [299.6, 293.5], [305.2, 295.5], [310.8, 297.5], [316.4, 299.6], [322.0, 301.8], [327.6, 304.1], [333.2, 306.6], [338.9, 309.1], [344.5, 311.7]], "mi": 4701, "a": [-87.9, 41.98], "b": [16.57, 48.11]}, "train-vie-szg": {"view": "austria", "mode": "train", "pts": [[333.0, 336.4], [328.5, 337.7], [322.8, 339.5], [315.9, 341.7], [308.2, 344.2], [299.9, 346.9], [291.2, 349.7], [282.3, 352.3], [273.5, 354.8], [265.1, 357.0], [257.1, 358.8], [250.0, 360.1], [243.8, 360.7], [238.5, 360.6], [233.8, 360.0], [229.5, 358.8], [225.6, 357.3], [222.1, 355.5], [218.7, 353.5], [215.5, 351.3], [212.4, 349.2], [209.3, 347.1], [206.1, 345.3], [202.8, 343.7], [199.2, 342.4], [195.5, 341.4], [191.8, 340.4], [188.2, 339.4], [184.5, 338.4], [180.8, 337.5], [177.2, 336.7], [173.5, 336.1], [169.8, 335.7], [166.1, 335.5], [162.3, 335.5], [158.5, 335.8], [154.6, 336.4], [150.7, 337.3], [146.7, 338.5], [142.6, 340.0], [138.4, 341.8], [134.2, 343.7], [130.0, 345.9], [125.9, 348.2], [121.7, 350.6], [117.7, 353.0], [113.7, 355.6], [109.8, 358.1], [106.0, 360.7], [102.3, 363.3], [98.7, 366.2], [95.1, 369.2], [91.6, 372.3], [88.1, 375.5], [84.7, 378.7], [81.3, 382.0], [78.0, 385.2], [74.8, 388.4], [71.6, 391.5], [68.5, 394.4], [65.4, 397.2], [62.3, 399.9], [59.2, 402.6], [56.0, 405.3], [52.8, 408.0], [49.7, 410.6], [46.7, 413.1], [43.8, 415.5], [41.1, 417.8], [38.6, 419.8], [36.4, 421.7], [34.5, 423.2], [33.0, 424.5]], "mi": 191, "a": [16.375, 48.185], "b": [13.046, 47.813]}, "car-szg-muc": {"view": "bavaria", "mode": "car", "pts": [[333.0, 448.0], [329.8, 449.0], [326.0, 450.4], [321.4, 452.0], [316.3, 453.8], [310.8, 455.7], [304.9, 457.8], [298.7, 459.8], [292.3, 461.8], [285.8, 463.6], [279.4, 465.3], [273.0, 466.7], [266.8, 467.9], [260.7, 468.8], [254.3, 469.6], [247.8, 470.2], [241.2, 470.7], [234.5, 471.1], [227.7, 471.4], [220.9, 471.6], [214.0, 471.7], [207.3, 471.7], [200.5, 471.6], [193.9, 471.4], [187.4, 471.2], [180.9, 471.0], [174.2, 470.9], [167.4, 470.8], [160.6, 470.7], [153.8, 470.5], [147.2, 470.2], [140.6, 469.6], [134.3, 468.7], [128.3, 467.6], [122.6, 466.0], [117.3, 463.9], [112.4, 461.3], [107.9, 458.1], [103.7, 454.4], [99.8, 450.2], [96.1, 445.6], [92.7, 440.6], [89.5, 435.4], [86.7, 430.0], [84.1, 424.4], [81.9, 418.7], [80.0, 413.0], [78.4, 407.3], [77.1, 401.7], [76.3, 396.0], [75.8, 390.1], [75.8, 383.9], [76.1, 377.6], [76.8, 371.1], [77.7, 364.7], [78.8, 358.3], [80.1, 352.0], [81.5, 345.8], [82.9, 339.9], [84.4, 334.2], [85.9, 328.9], [87.6, 323.8], [89.6, 318.7], [91.9, 313.7], [94.4, 308.8], [97.1, 304.1], [99.7, 299.6], [102.4, 295.3], [104.9, 291.3], [107.2, 287.7], [109.3, 284.4], [111.1, 281.6], [112.4, 279.3]], "mi": 103, "a": [13.046, 47.81], "b": [11.786, 48.354]}, "muc-lis": {"view": "europe", "mode": "plane", "pts": [[263.9, 318.6], [258.3, 319.9], [252.8, 321.3], [247.3, 322.7], [241.9, 324.2], [236.6, 325.8], [231.3, 327.4], [226.0, 329.1], [220.8, 330.8], [215.7, 332.7], [210.6, 334.6], [205.6, 336.5], [200.6, 338.6], [195.7, 340.7], [190.8, 342.8], [186.0, 345.0], [181.3, 347.3], [176.6, 349.7], [171.9, 352.1], [167.3, 354.6], [162.8, 357.2], [158.3, 359.8], [153.9, 362.5], [149.5, 365.2], [145.2, 368.1], [140.9, 371.0], [136.7, 373.9], [132.5, 376.9], [128.4, 380.0], [124.4, 383.2], [120.4, 386.4], [116.4, 389.7], [112.5, 393.0], [108.7, 396.4], [104.9, 399.9], [101.2, 403.5], [97.5, 407.1], [93.9, 410.8], [90.3, 414.5], [86.8, 418.3], [83.4, 422.2], [80.0, 426.2], [76.6, 430.2], [73.3, 434.3], [70.1, 438.4], [66.9, 442.6], [63.8, 446.9], [60.7, 451.3], [57.7, 455.7], [54.7, 460.1], [51.8, 464.7], [48.9, 469.3], [46.1, 474.0], [43.4, 478.7], [40.7, 483.5], [38.1, 488.4], [35.5, 493.3], [32.9, 498.3], [30.5, 503.4], [28.0, 508.5], [25.7, 513.8]], "mi": 1233, "a": [11.786, 48.354], "b": [-9.135, 38.775]}, "car-lis-guincho": {"view": "lisbon", "mode": "car", "pts": [[319.2, 332.9], [317.2, 334.6], [314.7, 336.6], [311.7, 339.0], [308.4, 341.7], [304.8, 344.6], [301.0, 347.7], [297.0, 350.9], [292.9, 354.3], [288.8, 357.6], [284.7, 361.0], [280.7, 364.3], [276.9, 367.5], [273.3, 370.8], [269.9, 374.4], [266.6, 378.2], [263.4, 382.0], [260.1, 386.0], [256.7, 389.9], [253.2, 393.6], [249.4, 397.2], [245.4, 400.5], [241.0, 403.4], [236.1, 405.9], [230.8, 407.9], [224.7, 409.4], [217.9, 410.4], [210.5, 411.0], [202.6, 411.3], [194.4, 411.3], [186.1, 411.1], [177.8, 410.8], [169.7, 410.3], [161.9, 409.7], [154.6, 409.0], [148.1, 408.4], [142.3, 407.9], [137.3, 407.4], [132.9, 406.8], [128.9, 406.1], [125.4, 405.3], [122.2, 404.5], [119.2, 403.6], [116.5, 402.6], [114.0, 401.5], [111.5, 400.3], [109.0, 399.1], [106.5, 397.8], [103.8, 396.4], [101.1, 394.8], [98.4, 392.9], [95.7, 390.9], [93.0, 388.7], [90.4, 386.4], [88.0, 384.1], [85.6, 381.9], [83.5, 379.7], [81.5, 377.7], [79.7, 375.9], [78.2, 374.4], [76.9, 373.3]], "mi": 23, "a": [-9.135, 38.775], "b": [-9.473, 38.731]}, "car-guincho-sintra": {"view": "lisbon", "mode": "car", "pts": [[76.9, 373.3], [77.2, 371.6], [77.5, 369.5], [77.8, 366.9], [78.1, 364.1], [78.4, 361.0], [78.8, 357.8], [79.4, 354.4], [80.1, 351.1], [80.9, 347.7], [81.9, 344.5], [83.1, 341.5], [84.6, 338.7], [86.4, 336.0], [88.4, 333.3], [90.7, 330.6], [93.2, 328.0], [95.8, 325.4], [98.6, 322.8], [101.4, 320.3], [104.3, 317.9], [107.2, 315.7], [110.0, 313.6], [112.7, 311.6], [115.4, 309.8], [118.0, 308.2], [120.9, 306.8], [123.8, 305.5], [126.8, 304.3], [129.8, 303.2], [132.7, 302.3], [135.5, 301.4], [138.2, 300.6], [140.6, 300.0], [142.8, 299.3], [144.7, 298.8], [146.2, 298.3]], "mi": 7, "a": [-9.473, 38.731], "b": [-9.396, 38.796]}, "car-pena-cabo": {"view": "lisbon", "mode": "car", "pts": [[146.2, 298.3], [144.1, 299.1], [141.6, 300.2], [138.6, 301.5], [135.2, 303.0], [131.5, 304.6], [127.6, 306.2], [123.6, 307.9], [119.5, 309.6], [115.4, 311.3], [111.4, 312.8], [107.5, 314.3], [103.8, 315.6], [100.3, 316.8], [96.7, 317.9], [93.0, 319.0], [89.3, 320.1], [85.6, 321.1], [82.0, 322.1], [78.3, 323.0], [74.8, 323.9], [71.3, 324.8], [67.9, 325.6], [64.7, 326.4], [61.5, 327.1], [58.5, 327.8], [55.4, 328.5], [52.3, 329.1], [49.3, 329.7], [46.3, 330.2], [43.5, 330.7], [40.8, 331.2], [38.3, 331.6], [36.0, 332.0], [34.0, 332.3], [32.2, 332.6], [30.8, 332.9]], "mi": 7, "a": [-9.39, 38.788], "b": [-9.5, 38.781]}, "car-guincho-lis": {"view": "lisbon", "mode": "car", "pts": [[76.9, 373.3], [78.2, 374.4], [79.7, 375.9], [81.5, 377.7], [83.5, 379.7], [85.6, 381.9], [88.0, 384.1], [90.4, 386.4], [93.0, 388.7], [95.7, 390.9], [98.4, 392.9], [101.1, 394.8], [103.8, 396.4], [106.5, 397.8], [109.0, 399.1], [111.5, 400.3], [114.0, 401.5], [116.5, 402.6], [119.2, 403.6], [122.2, 404.5], [125.4, 405.3], [128.9, 406.1], [132.9, 406.8], [137.3, 407.4], [142.3, 407.9], [148.1, 408.4], [154.6, 409.0], [161.9, 409.7], [169.7, 410.3], [177.8, 410.8], [186.1, 411.1], [194.4, 411.3], [202.6, 411.3], [210.5, 411.0], [217.9, 410.4], [224.7, 409.4], [230.8, 407.9], [236.1, 405.9], [241.0, 403.4], [245.4, 400.5], [249.4, 397.2], [253.2, 393.6], [256.7, 389.9], [260.1, 386.0], [263.4, 382.0], [266.6, 378.2], [269.9, 374.4], [273.3, 370.8], [276.9, 367.5], [280.7, 364.3], [284.7, 361.0], [288.8, 357.6], [292.9, 354.3], [297.0, 350.9], [301.0, 347.7], [304.8, 344.6], [308.4, 341.7], [311.7, 339.0], [314.7, 336.6], [317.2, 334.6], [319.2, 332.9]], "mi": 23, "a": [-9.473, 38.731], "b": [-9.135, 38.775]}, "car-lis-obidos": {"view": "portugal", "mode": "car", "pts": [[156.4, 545.0], [155.7, 543.4], [154.8, 541.5], [153.7, 539.2], [152.5, 536.6], [151.2, 533.8], [149.9, 530.8], [148.5, 527.7], [147.1, 524.6], [145.7, 521.5], [144.4, 518.6], [143.2, 515.7], [142.2, 513.1], [141.2, 510.6], [140.2, 508.2], [139.1, 505.8], [138.1, 503.5], [137.2, 501.2], [136.3, 498.9], [135.4, 496.6], [134.6, 494.3], [134.0, 491.9], [133.4, 489.6], [133.0, 487.2], [132.7, 484.7], [132.6, 482.0], [132.7, 479.2], [133.0, 476.2], [133.4, 473.1], [133.9, 470.0], [134.5, 466.9], [135.1, 464.0], [135.7, 461.2], [136.3, 458.6], [136.8, 456.3], [137.2, 454.3], [137.4, 452.7]], "mi": 47, "a": [-9.135, 38.775], "b": [-9.157, 39.36]}, "car-obidos-fatima": {"view": "portugal", "mode": "car", "pts": [[137.4, 452.7], [138.8, 452.3], [140.5, 451.7], [142.4, 451.2], [144.6, 450.5], [147.0, 449.8], [149.6, 449.0], [152.2, 448.1], [155.0, 447.1], [157.7, 446.0], [160.5, 444.8], [163.2, 443.5], [165.8, 442.1], [168.5, 440.4], [171.5, 438.5], [174.5, 436.3], [177.7, 433.9], [181.0, 431.5], [184.2, 429.0], [187.2, 426.6], [190.2, 424.2], [192.9, 422.1], [195.3, 420.1], [197.3, 418.5], [198.9, 417.3]], "mi": 38, "a": [-9.157, 39.36], "b": [-8.672, 39.631]}, "car-fatima-porto": {"view": "portugal", "mode": "car", "pts": [[198.9, 417.3], [200.1, 415.7], [201.7, 413.8], [203.5, 411.6], [205.6, 409.1], [207.8, 406.4], [210.2, 403.5], [212.5, 400.5], [214.9, 397.4], [217.1, 394.3], [219.2, 391.2], [221.0, 388.2], [222.6, 385.3], [224.0, 382.5], [225.5, 379.7], [227.1, 376.9], [228.6, 374.0], [229.9, 371.1], [231.2, 368.2], [232.2, 365.3], [232.9, 362.3], [233.4, 359.3], [233.4, 356.2], [233.0, 353.1], [232.1, 349.8], [230.5, 346.6], [228.3, 343.2], [225.6, 339.9], [222.4, 336.4], [218.9, 333.0], [215.2, 329.4], [211.4, 325.9], [207.5, 322.2], [203.8, 318.6], [200.2, 314.8], [197.0, 311.1], [194.2, 307.3], [191.6, 303.3], [188.8, 299.3], [186.0, 295.2], [183.2, 291.0], [180.5, 286.7], [177.9, 282.4], [175.7, 278.1], [173.7, 273.9], [172.1, 269.7], [171.0, 265.5], [170.5, 261.5], [170.6, 257.6], [171.4, 253.6], [173.2, 249.6], [175.6, 245.4], [178.6, 241.3], [182.0, 237.2], [185.6, 233.2], [189.3, 229.4], [193.0, 225.8], [196.4, 222.5], [199.4, 219.6], [201.9, 217.0], [203.7, 215.0]], "mi": 125, "a": [-8.672, 39.631], "b": [-8.61, 41.15]}, "train-porto-lis": {"view": "portugal", "mode": "train", "pts": [[203.7, 215.0], [202.0, 217.1], [199.8, 219.6], [197.2, 222.7], [194.2, 226.0], [191.0, 229.7], [187.7, 233.6], [184.4, 237.7], [181.1, 241.8], [177.9, 245.9], [175.1, 250.0], [172.6, 253.9], [170.6, 257.6], [168.8, 261.2], [167.1, 264.8], [165.4, 268.6], [163.9, 272.3], [162.5, 276.0], [161.4, 279.8], [160.5, 283.4], [159.9, 287.0], [159.6, 290.5], [159.7, 293.9], [160.1, 297.1], [161.1, 300.2], [162.6, 303.0], [164.7, 305.8], [167.3, 308.4], [170.4, 310.9], [173.7, 313.4], [177.4, 315.7], [181.1, 317.9], [184.9, 320.1], [188.7, 322.3], [192.4, 324.4], [195.8, 326.5], [198.9, 328.5], [202.0, 330.5], [205.4, 332.1], [208.9, 333.5], [212.4, 334.9], [215.9, 336.1], [219.3, 337.4], [222.5, 338.8], [225.4, 340.4], [227.9, 342.2], [229.9, 344.3], [231.3, 346.8], [232.1, 349.8], [232.1, 353.3], [231.5, 357.2], [230.2, 361.5], [228.6, 366.1], [226.5, 371.0], [224.1, 376.0], [221.5, 381.2], [218.7, 386.4], [216.0, 391.6], [213.3, 396.7], [210.7, 401.8], [208.4, 406.6], [206.2, 411.4], [203.8, 416.2], [201.4, 421.0], [198.9, 425.8], [196.4, 430.6], [193.9, 435.4], [191.4, 440.2], [189.0, 445.0], [186.6, 449.7], [184.3, 454.3], [182.1, 458.9], [180.0, 463.4], [178.1, 467.8], [176.1, 472.3], [174.3, 476.7], [172.5, 481.1], [170.7, 485.5], [169.1, 489.8], [167.5, 494.0], [166.0, 498.1], [164.6, 502.1], [163.3, 505.9], [162.1, 509.6], [161.1, 513.1], [160.2, 516.4], [159.4, 519.8], [158.8, 523.0], [158.3, 526.2], [157.9, 529.2], [157.5, 532.1], [157.3, 534.9], [157.1, 537.4], [156.9, 539.7], [156.7, 541.7], [156.5, 543.5], [156.4, 545.0]], "mi": 198, "a": [-8.585, 41.149], "b": [-9.099, 38.768]}, "car-alfama-lis": {"view": "lisbon", "mode": "car", "pts": [[319.2, 393.5], [319.9, 391.9], [320.8, 390.0], [321.8, 387.7], [323.1, 385.1], [324.4, 382.4], [325.7, 379.4], [327.0, 376.4], [328.2, 373.3], [329.2, 370.2], [330.0, 367.2], [330.6, 364.4], [330.8, 361.7], [330.6, 359.2], [330.0, 356.4], [329.2, 353.7], [328.2, 350.9], [327.0, 348.1], [325.7, 345.3], [324.4, 342.7], [323.1, 340.3], [321.8, 338.0], [320.8, 336.0], [319.9, 334.3], [319.2, 332.9]], "mi": 5, "a": [-9.13, 38.712], "b": [-9.135, 38.775]}, "lis-yyz": {"view": "atlantic", "mode": "plane", "pts": [[260.2, 372.2], [257.5, 369.3], [254.7, 366.5], [251.9, 363.8], [249.1, 361.1], [246.2, 358.5], [243.4, 356.0], [240.5, 353.5], [237.6, 351.1], [234.7, 348.8], [231.8, 346.5], [228.9, 344.3], [225.9, 342.2], [222.9, 340.1], [219.9, 338.1], [216.9, 336.2], [213.9, 334.3], [210.8, 332.5], [207.8, 330.8], [204.7, 329.1], [201.6, 327.5], [198.5, 325.9], [195.3, 324.5], [192.1, 323.1], [189.0, 321.7], [185.8, 320.4], [182.6, 319.2], [179.3, 318.1], [176.1, 317.0], [172.8, 316.0], [169.5, 315.0], [166.2, 314.1], [162.9, 313.3], [159.5, 312.6], [156.2, 311.9], [152.8, 311.3], [149.4, 310.7], [146.0, 310.2], [142.5, 309.8], [139.1, 309.4], [135.6, 309.2], [132.1, 308.9], [128.6, 308.8], [125.1, 308.7], [121.5, 308.7], [118.0, 308.7], [114.4, 308.8], [110.8, 309.0], [107.2, 309.2], [103.5, 309.5], [99.9, 309.9], [96.2, 310.3], [92.5, 310.8], [88.8, 311.4], [85.1, 312.0], [81.3, 312.7], [77.6, 313.5], [73.8, 314.3], [70.0, 315.2], [66.1, 316.2], [62.3, 317.2]], "mi": 3567, "a": [-9.135, 38.775], "b": [-79.62, 43.68]}, "yyz-ord": {"view": "atlantic", "mode": "plane", "pts": [[62.3, 317.2], [61.4, 317.0], [60.5, 316.8], [59.6, 316.6], [58.7, 316.4], [57.8, 316.2], [56.9, 316.1], [56.0, 316.0], [55.1, 315.9], [54.2, 315.8], [53.4, 315.7], [52.5, 315.6], [51.7, 315.6], [50.8, 315.6], [50.0, 315.6], [49.1, 315.6], [48.3, 315.6], [47.5, 315.6], [46.7, 315.7], [45.9, 315.8], [45.1, 315.9], [44.3, 316.0], [43.5, 316.1], [42.7, 316.3], [41.9, 316.4], [41.2, 316.6], [40.4, 316.8], [39.7, 317.0], [38.9, 317.3], [38.2, 317.5], [37.4, 317.8], [36.7, 318.1], [36.0, 318.4], [35.3, 318.7], [34.5, 319.0], [33.8, 319.4], [33.1, 319.7], [32.5, 320.1], [31.8, 320.5], [31.1, 320.9], [30.4, 321.4], [29.8, 321.8], [29.1, 322.3], [28.4, 322.8], [27.8, 323.3], [27.2, 323.8], [26.5, 324.4], [25.9, 324.9], [25.3, 325.5], [24.7, 326.1], [24.1, 326.7], [23.5, 327.3], [22.9, 328.0], [22.3, 328.6], [21.7, 329.3], [21.1, 330.0], [20.5, 330.7], [20.0, 331.4], [19.4, 332.2], [18.9, 332.9], [18.3, 333.7]], "mi": 435, "a": [-79.62, 43.68], "b": [-87.9, 41.98]}, "car-church-club": {"view": "cincy", "mode": "carwhite", "pts": [[147.9, 395.0], [149.7, 393.3], [151.9, 391.1], [154.5, 388.7], [157.3, 385.9], [160.5, 382.9], [163.9, 379.7], [167.4, 376.3], [171.2, 372.8], [175.1, 369.3], [179.2, 365.7], [183.3, 362.1], [187.5, 358.6], [191.8, 355.0], [196.3, 351.2], [200.9, 347.3], [205.7, 343.2], [210.6, 339.0], [215.6, 334.9], [220.9, 330.7], [226.2, 326.7], [231.8, 322.7], [237.4, 319.0], [243.3, 315.5], [249.3, 312.3], [255.7, 309.4], [262.9, 306.5], [270.6, 303.7], [278.6, 301.1], [286.8, 298.6], [295.0, 296.2], [302.9, 294.0], [310.5, 292.0], [317.4, 290.2], [323.6, 288.5], [328.9, 287.1], [333.0, 285.9]], "mi": 3, "a": [-84.476, 39.13], "b": [-84.425, 39.145]}, "car-club-lytle": {"view": "cincy", "mode": "carwhite", "pts": [[333.0, 285.9], [329.8, 284.6], [325.9, 282.9], [321.2, 280.8], [316.0, 278.5], [310.4, 276.1], [304.3, 273.5], [298.1, 270.9], [291.7, 268.3], [285.3, 265.7], [278.9, 263.4], [272.8, 261.3], [266.9, 259.4], [261.1, 257.6], [255.3, 255.4], [249.4, 253.0], [243.4, 250.6], [237.4, 248.3], [231.3, 246.2], [225.3, 244.5], [219.4, 243.3], [213.5, 242.7], [207.7, 242.9], [201.9, 244.0], [196.4, 246.2], [190.9, 249.6], [185.5, 254.1], [180.2, 259.5], [175.0, 265.8], [169.8, 272.7], [164.7, 280.1], [159.6, 287.8], [154.6, 295.7], [149.6, 303.6], [144.6, 311.3], [139.6, 318.7], [134.7, 325.6], [129.7, 332.2], [124.6, 338.9], [119.6, 345.7], [114.6, 352.5], [109.6, 359.3], [104.6, 366.1], [99.8, 372.8], [95.0, 379.4], [90.3, 386.0], [85.8, 392.4], [81.5, 398.7], [77.4, 404.9], [73.3, 410.9], [69.3, 416.9], [65.4, 422.8], [61.5, 428.6], [57.8, 434.4], [54.2, 440.0], [50.8, 445.5], [47.6, 450.9], [44.7, 456.2], [42.1, 461.3], [39.7, 466.2], [37.7, 471.0], [36.1, 475.7], [34.9, 480.4], [34.0, 485.1], [33.4, 489.6], [33.1, 494.0], [33.0, 498.3], [33.0, 502.3], [33.1, 506.0], [33.2, 509.4], [33.3, 512.5], [33.4, 515.1], [33.3, 517.3]], "mi": 6, "a": [-84.425, 39.145], "b": [-84.503, 39.1]}, "car-cin-ord": {"view": "midwest", "mode": "car", "pts": [[333.0, 504.7], [329.9, 503.2], [326.0, 501.4], [321.4, 499.2], [316.3, 496.8], [310.8, 494.1], [304.9, 491.4], [298.7, 488.5], [292.5, 485.5], [286.2, 482.6], [279.9, 479.7], [273.9, 476.9], [268.1, 474.3], [262.5, 471.9], [256.8, 470.0], [251.1, 468.2], [245.3, 466.6], [239.5, 465.0], [233.7, 463.2], [227.9, 461.3], [222.0, 458.9], [216.3, 456.2], [210.5, 452.8], [204.8, 448.7], [199.2, 443.9], [193.6, 437.9], [188.0, 431.0], [182.3, 423.2], [176.7, 414.8], [171.1, 405.9], [165.5, 396.7], [160.0, 387.5], [154.6, 378.3], [149.3, 369.5], [144.2, 361.1], [139.2, 353.4], [134.4, 346.6], [129.7, 340.4], [125.4, 334.8], [121.1, 329.5], [117.1, 324.5], [113.1, 319.8], [109.3, 315.4], [105.4, 311.2], [101.6, 307.1], [97.8, 303.2], [93.9, 299.4], [89.8, 295.6], [85.7, 291.8], [81.3, 288.0], [76.5, 284.3], [71.6, 280.6], [66.5, 277.0], [61.4, 273.5], [56.3, 270.2], [51.4, 267.0], [46.8, 264.1], [42.6, 261.5], [38.8, 259.1], [35.6, 257.0], [33.0, 255.3]], "mi": 324, "a": [-84.503, 39.1], "b": [-87.9, 41.98]}}, "pins": {"atlantic": {"Chicago": [18.3, 333.7], "Toronto": [62.3, 317.2], "VIE": [344.5, 311.7], "LIS": [260.2, 372.2]}, "europe": {"MUC": [263.9, 318.6], "LIS": [25.7, 513.8], "Porto": [44.0, 450.5], "Salzburg": [260.2, 368.1], "Vienna": [329.9, 340.6]}, "austria": {"Vienna": [333.0, 336.4], "Salzburg": [33.0, 424.5], "Linz": [154.6, 336.4], "StPolten": [243.8, 360.7]}, "bavaria": {"Salzburg": [333.0, 448.0], "MUC": [112.4, 279.3], "Munich": [33.0, 368.6], "Rosenheim": [112.4, 461.3]}, "portugal": {"Porto": [203.7, 215.0], "Lisbon": [156.4, 545.0], "Obidos": [137.4, 452.7], "Fatima": [198.9, 417.3], "Coimbra": [232.1, 349.8], "Aveiro": [161.1, 300.2]}, "lisbon": {"LIS": [319.2, 332.9], "Lisbon": [319.2, 393.5], "Guincho": [76.9, 373.3], "Pena": [146.2, 298.3], "CaboRoca": [30.8, 332.9], "Cascais": [142.3, 407.9]}, "midwest": {"Cincinnati": [333.0, 504.7], "ORD2": [33.0, 255.3], "Indianapolis": [199.2, 443.9], "Lafayette": [134.4, 346.6]}, "cincy": {"Church": [147.9, 395.0], "HPCC": [333.0, 285.9], "Lytle": [33.3, 517.3]}}, "spots": {"church": [124.4, 569.3], "club": [109.8, 508.9], "lytle": [131.8, 508.9], "ohare": [172.0, 465.0], "chicago": [146.4, 463.9], "vienna": [146.4, 508.9], "salzburg": [172.0, 574.8], "coast": [153.7, 616.0], "sintra": [124.4, 616.0], "porto": [109.8, 588.5], "lisbon": [139.1, 588.5]}, "recap": [{"mode": "train", "pts": [[329.9, 341.2], [325.2, 338.7], [320.9, 338.6], [312.3, 341.5], [301.6, 346.8], [290.1, 349.4], [282.1, 351.0], [275.1, 357.5], [269.0, 363.4], [263.7, 366.5], [260.2, 368.0]]}, {"mode": "car", "pts": [[260.2, 368.1], [259.2, 366.9], [257.1, 362.8], [263.5, 339.8], [263.3, 332.2], [262.7, 326.8], [262.8, 322.6], [263.9, 318.6]]}, {"mode": "plane", "pts": [[263.9, 318.6], [258.3, 319.9], [252.8, 321.3], [247.3, 322.7], [241.9, 324.2], [236.6, 325.8], [231.3, 327.4], [226.0, 329.1], [220.8, 330.8], [215.7, 332.7], [210.6, 334.6], [205.6, 336.5], [200.6, 338.6], [195.7, 340.7], [190.8, 342.8], [186.0, 345.0], [181.3, 347.3], [176.6, 349.7], [171.9, 352.1], [167.3, 354.6], [162.8, 357.2], [158.3, 359.8], [153.9, 362.5], [149.5, 365.2], [145.2, 368.1], [140.9, 371.0], [136.7, 373.9], [132.5, 376.9], [128.4, 380.0], [124.4, 383.2], [120.4, 386.4], [116.4, 389.7], [112.5, 393.0], [108.7, 396.4], [104.9, 399.9], [101.2, 403.5], [97.5, 407.1], [93.9, 410.8], [90.3, 414.5], [86.8, 418.3], [83.4, 422.2], [80.0, 426.2], [76.6, 430.2], [73.3, 434.3], [70.1, 438.4], [66.9, 442.6], [63.8, 446.9], [60.7, 451.3], [57.7, 455.7], [54.7, 460.1], [51.8, 464.7], [48.9, 469.3], [46.1, 474.0], [43.4, 478.7], [40.7, 483.5], [38.1, 488.4], [35.5, 493.3], [32.9, 498.3], [30.5, 503.4], [28.0, 508.5], [25.7, 513.8]]}, {"mode": "car", "pts": [[25.7, 513.8], [25.3, 513.8], [24.4, 513.9], [23.2, 514.0], [22.6, 513.9], [22.3, 513.4], [22.0, 512.9]]}, {"mode": "car", "pts": [[22.0, 512.9], [22.2, 512.3], [22.5, 511.7], [22.9, 511.4]]}, {"mode": "car", "pts": [[23.0, 511.7], [22.7, 511.5], [22.2, 511.5], [21.8, 511.4]]}, {"mode": "car", "pts": [[22.0, 512.9], [22.3, 513.4], [22.6, 513.9], [23.2, 514.0], [24.4, 513.9], [25.3, 513.8], [25.7, 513.8]]}, {"mode": "car", "pts": [[25.7, 513.8], [25.8, 508.4], [26.2, 502.8], [26.3, 496.8]]}, {"mode": "car", "pts": [[26.3, 496.8], [28.8, 495.9], [31.0, 492.9], [32.9, 491.2]]}, {"mode": "car", "pts": [[32.9, 491.2], [35.2, 487.0], [38.9, 482.2], [41.9, 477.0], [43.3, 471.6], [43.4, 465.3], [43.7, 458.8], [44.0, 450.5]]}, {"mode": "train", "pts": [[44.3, 450.6], [43.5, 458.8], [43.0, 465.7], [42.1, 476.6], [37.4, 483.2], [32.7, 492.0], [30.1, 499.8], [28.0, 507.6], [26.1, 513.9]]}], "veh": {"train": {"w": 265, "ar": 0.3356, "hx": 0.465}, "car": {"w": 170, "ar": 0.5711, "hx": 0.43}, "carwhite": {"w": 180, "ar": 0.5311, "hx": 0.47}, "plane": {"w": 230, "ar": 0.3322, "hx": 0.505}}, "vdefs": "", "defs": "\n<linearGradient id=\"pineG\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#3f6f5c\"/><stop offset=\".55\" stop-color=\"#2f5a4a\"/><stop offset=\"1\" stop-color=\"#1f3f35\"/><\/linearGradient>\n<pattern id=\"snowdots\" width=\"30\" height=\"30\" patternUnits=\"userSpaceOnUse\"><circle cx=\"6\" cy=\"8\" r=\"1.1\" fill=\"#fff\" opacity=\".9\"/><circle cx=\"21\" cy=\"22\" r=\".8\" fill=\"#fff\" opacity=\".8\"/><\/pattern>\n<filter id=\"soft\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feGaussianBlur stdDeviation=\"2.2\"/><\/filter>\n<filter id=\"glow\" x=\"-50%\" y=\"-50%\" width=\"200%\" height=\"200%\"><feGaussianBlur stdDeviation=\"3\" result=\"b\"/><feMerge><feMergeNode in=\"b\"/><feMergeNode in=\"SourceGraphic\"/><\/feMerge><\/filter>\n<filter id=\"drop\" x=\"-30%\" y=\"-30%\" width=\"160%\" height=\"160%\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"2.5\" flood-color=\"#2a2030\" flood-opacity=\".28\"/><\/filter>\n<linearGradient id=\"water\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#9cc6dd\"/><stop offset=\"1\" stop-color=\"#7fb0cc\"/><\/linearGradient>\n<linearGradient id=\"sea\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#b9d8e8\"/><stop offset=\"1\" stop-color=\"#94bfd8\"/><\/linearGradient>\n", "recapVB": [-8.2, 210.2, 368.1, 402.3], "cp": {"ar": 0.6598, "body": 0.9384, "ax": 0.5443, "foot": 0.0103}, "zzz": {"lytle": [73.2, 278.4], "ohare": [219.6, 204.2], "vienna": [201.3, 349.7], "salzburg": [263.5, 231.7], "coast": [73.2, 322.3], "porto": [47.6, 179.5], "lisbon": [164.7, 355.2]}, "zzzn": {"lytle": [73.2, 278.4], "ohare": [248.9, 300.3], "vienna": [201.3, 349.7], "salzburg": [263.5, 231.7], "coast": [73.2, 322.3], "porto": [51.2, 201.5], "lisbon": [164.7, 355.2]}, "art": {"church-day": [0, 0, 366, 776.3], "church-night": [0, 0, 366, 776.3], "club-day": [0, 0, 366, 776.3], "club-night": [0, 0, 366, 776.3], "lytle-day": [0, 0, 366, 776.3], "lytle-night": [0, 0, 366, 776.3], "ohare-day": [0, 0, 366, 776.3], "ohare-night": [0, 0, 366, 776.3], "chicago-day": [0, 0, 366, 776.3], "chicago-night": [0, 0, 366, 776.3], "vienna-day": [0, 0, 366, 776.3], "vienna-night": [0, 0, 366, 776.3], "salzburg-day": [0, 0, 366, 776.3], "salzburg-night": [0, 0, 366, 776.3], "coast-day": [0, 0, 366, 776.3], "coast-night": [0, 0, 366, 776.3], "sintra-day": [0, 0, 366, 776.3], "sintra-night": [0, 0, 366, 776.3], "porto-day": [0, 0, 366, 776.3], "porto-night": [0, 0, 366, 776.3], "lisbon-day": [0, 0, 366, 776.3], "lisbon-night": [0, 0, 366, 776.3], "map-cincy": [-32.8, -95.6, 407.9, 839.3], "map-midwest": [-15.6, -46.9, 389.8, 813.0], "map-europe": [0, -1.4, 366.5, 776.0], "map-austria": [-15.6, -32.8, 389.8, 827.1], "map-bavaria": [-19.9, 0, 421.2, 935.8], "map-portugal": [-51.8, -59.7, 421.3, 943.9], "map-lisbon": [0, 0, 384.6, 815.8], "map-atlantic": [0, 0, 366.5, 777.4]}}</script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const GEO = JSON.parse($('geo').textContent);
+$('defs').innerHTML = GEO.defs + GEO.vdefs + '<radialGradient id="winglow"><stop offset="0" stop-color="#fff3c4" stop-opacity=".95"/><stop offset=".35" stop-color="#ffd27a" stop-opacity=".75"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>';
+const ESC = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// ---------------- places: lat, lon, timezone note, hotel for sleeping
+const PL = {
+ 'v:church':   {ll:[39.1301,-84.4764], city:'Cincinnati'},
+ 'v:club':     {ll:[39.145,-84.425], city:'Cincinnati'},
+ 'v:lytle':    {ll:[39.1003,-84.5029], city:'Cincinnati', hotel:'Lytle Park Hotel'},
+ 'v:ohare':    {ll:[41.98,-87.90], city:'Chicago', hotel:"a quiet corner of O'Hare"},
+ 'v:chicago':  {ll:[41.88,-87.63], city:'Chicago', hotel:'home'},
+ 'v:vienna':   {ll:[48.208,16.373], city:'Vienna', hotel:'The Leo Grand'},
+ 'v:salzburg': {ll:[47.80,13.045], city:'Salzburg', hotel:'Hotel Goldgasse'},
+ 'v:coast':    {ll:[38.731,-9.473], city:'Guincho', hotel:'Fortaleza do Guincho'},
+ 'v:sintra':   {ll:[38.79,-9.39], city:'Sintra'},
+ 'v:porto':    {ll:[41.15,-8.61], city:'Porto', hotel:'Hospes Infante Sagres'},
+ 'v:lisbon':   {ll:[38.712,-9.13], city:'Lisbon', hotel:'Santiago de Alfama'},
+ 'p:bavaria:MUC': {ll:[48.354,11.786], city:'Munich'},
+ 'p:lisbon:LIS':  {ll:[38.775,-9.135], city:'Lisbon'},
+ 'p:portugal:Obidos': {ll:[39.36,-9.157], city:'Óbidos'},
+ 'p:portugal:Fatima': {ll:[39.631,-8.672], city:'Fátima'},
+ 'p:atlantic:Toronto': {ll:[43.65,-79.38], city:'Toronto'},
+};
+// ---------------- itinerary: [date, time, utcOffset, title, place line, scene, extra]
+// travel rows: scene = 'leg:<key>', extra = {end:[date,time,tz], to:<arrival scene>, at:<arrival title>}
+const RAW = [
+ ['2026-12-14','00:00',-5,'Getting ready for the big day','St. Francis de Sales Church, Cincinnati','v:church',{cd:1}],
+ ['2026-12-19','17:00',-5,'Just married!','St. Francis de Sales Church, Cincinnati','v:church'],
+ ['2026-12-19','18:30',-5,'Off to the reception','In the white car','leg:car-church-club',{end:['2026-12-19','18:50',-5],to:'v:club',at:'Wedding reception',atp:'Hyde Park Golf & Country Club',bub:'Off to the reception'}],
+ ['2026-12-20','00:00',-5,'Off to Lytle Park Hotel','In the white car','leg:car-club-lytle',{end:['2026-12-20','00:20',-5],to:'v:lytle',at:'Arrived at Lytle Park Hotel',bub:'Off to the hotel'}],
+ ['2026-12-20','00:20',-5,'Fast asleep','Lytle Park Hotel, Cincinnati','v:lytle',{sleep:1}],
+ ['2026-12-20','12:00',-5,'Cincinnati → Chicago','Driving to O’Hare','leg:car-cin-ord',{end:['2026-12-20','16:00',-6],to:'v:ohare',at:"Arrived at O'Hare",bub:'Driving to Chicago'}],
+ ['2026-12-20','16:00',-6,"Waiting at O'Hare",'Chicago O’Hare International Airport','v:ohare'],
+ ['2026-12-21','13:20',-6,"At O'Hare, Terminal 5",'Checking in for Vienna','v:ohare'],
+ ['2026-12-21','16:20',-6,'Chicago → Vienna','Overnight flight across the Atlantic','leg:ord-vie',{end:['2026-12-22','08:05',1],to:'v:vienna',at:'Landed in Vienna!',bub:'Flying to Vienna'}],
+ ['2026-12-22','10:00',1,'Dropping bags at The Leo Grand',"By St. Stephen's Cathedral",'v:vienna'],
+ ['2026-12-22','12:30',1,'Lunch at a classic Viennese café','Vienna','v:vienna'],
+ ['2026-12-22','14:00',1,'Christmas lights on Graben & Kohlmarkt','Vienna','v:vienna'],
+ ['2026-12-22','15:00',1,'Checking in & resting','The Leo Grand','v:vienna'],
+ ['2026-12-22','18:00',1,'Welcome dinner at Café Ansari','Vienna','v:vienna'],
+ ['2026-12-22','20:15',1,'Rathausplatz Christmas market','Vienna','v:vienna'],
+ ['2026-12-23','09:40',1,'Leopold Figl monument','Minoritenplatz, Vienna','v:vienna'],
+ ['2026-12-23','10:00',1,'Walking tour of the city centre','Vienna','v:vienna'],
+ ['2026-12-23','12:30',1,'Sachertorte at Café Sacher','Vienna','v:vienna'],
+ ['2026-12-23','13:30',1,'Christmas market at Belvedere','Vienna','v:vienna'],
+ ['2026-12-23','18:15',1,'Votivkirche','Vienna','v:vienna'],
+ ['2026-12-23','18:30',1,'“Light of Creation” light show','Votivkirche, Vienna','v:vienna'],
+ ['2026-12-23','19:05',1,'A quick bite','Vienna','v:vienna'],
+ ['2026-12-23','20:30',1,"Concert at St. Peter's Church",'Vienna','v:vienna'],
+ ['2026-12-24','08:00',1,'Breakfast','The Leo Grand, Vienna','v:vienna'],
+ ['2026-12-24','09:00',1,'One last walk around Vienna','Vienna','v:vienna'],
+ ['2026-12-24','10:30',1,'Heading to Wien Hauptbahnhof','Vienna','v:vienna'],
+ ['2026-12-24','11:28',1,'Vienna → Salzburg','Rolling west through Austria','leg:train-vie-szg',{end:['2026-12-24','13:53',1],to:'v:salzburg',at:'Arrived in Salzburg',bub:'Train to Salzburg'}],
+ ['2026-12-24','13:53',1,'To Hotel Goldgasse','Salzburg Old Town','v:salzburg'],
+ ['2026-12-24','14:20',1,"St. Peter's bakery",'Salzburg','v:salzburg'],
+ ['2026-12-24','14:35',1,'Fortress funicular','Salzburg','v:salzburg'],
+ ['2026-12-24','15:00',1,'Christmas Eve concert','Hohensalzburg Fortress','v:salzburg'],
+ ['2026-12-24','17:00',1,'Old Town at dusk','Salzburg','v:salzburg'],
+ ['2026-12-24','20:00',1,'Christmas Eve dinner','Salzburg','v:salzburg'],
+ ['2026-12-24','22:00',1,'Midnight Mass','Salzburg Cathedral','v:salzburg'],
+ ['2026-12-25','08:30',1,'Christmas breakfast','Hotel Goldgasse, Salzburg','v:salzburg'],
+ ['2026-12-25','11:00',1,"St. Peter's Cemetery & Old Town",'Salzburg','v:salzburg'],
+ ['2026-12-25','12:30',1,'Christmas lunch','Salzburg','v:salzburg'],
+ ['2026-12-25','14:30',1,'Strolling Mirabell Gardens','Salzburg','v:salzburg'],
+ ['2026-12-25','16:00',1,'Residenzplatz Christmas market','Salzburg','v:salzburg'],
+ ['2026-12-25','19:30',1,'Christmas dinner','Salzburg','v:salzburg'],
+ ['2026-12-26','07:00',1,'Breakfast & check-out','Hotel Goldgasse, Salzburg','v:salzburg'],
+ ['2026-12-26','08:30',1,'Salzburg → Munich Airport','Private car through Bavaria','leg:car-szg-muc',{end:['2026-12-26','10:30',1],to:'p:bavaria:MUC',at:'At Munich Airport',bub:'Off to Munich Airport'}],
+ ['2026-12-26','12:50',1,'Munich → Lisbon','Flying southwest over France and Spain','leg:muc-lis',{end:['2026-12-26','15:20',0],to:'p:lisbon:LIS',at:'Landed in Lisbon!',bub:'Flying to Lisbon'}],
+ ['2026-12-26','15:20',0,'Driver to Guincho','Along the coast past Cascais','leg:car-lis-guincho',{end:['2026-12-26','16:30',0],to:'v:coast',at:'Arrived at Guincho',bub:'Riding to Guincho'}],
+ ['2026-12-26','16:30',0,'Checking in at Fortaleza do Guincho','Cascais coast','v:coast'],
+ ['2026-12-26','20:00',0,'Dinner at Furnas do Guincho','Guincho','v:coast'],
+ ['2026-12-27','08:30',0,'Breakfast','Fortaleza do Guincho','v:coast'],
+ ['2026-12-27','09:30',0,'Guincho Beach walk','Guincho','v:coast'],
+ ['2026-12-27','10:30',0,'Guincho → Sintra','A short drive into the hills','leg:car-guincho-sintra',{end:['2026-12-27','11:00',0],to:'v:sintra',at:'Arrived in Sintra',bub:'Driving to Sintra'}],
+ ['2026-12-27','11:00',0,'Quinta da Regaleira','Sintra','v:sintra'],
+ ['2026-12-27','12:45',0,'Lunch in Sintra','Sintra','v:sintra'],
+ ['2026-12-27','14:15',0,'Pena Palace','Sintra','v:sintra'],
+ ['2026-12-27','16:35',0,'Sintra → Cabo da Roca','Out to the cliffs','leg:car-pena-cabo',{end:['2026-12-27','17:00',0],to:'v:coast',at:'At Cabo da Roca',bub:'Off to Cabo da Roca'}],
+ ['2026-12-27','17:00',0,'Sunset at Cabo da Roca','The westernmost point of mainland Europe','v:coast'],
+ ['2026-12-27','20:00',0,'Dinner at Monte Mar','Guincho','v:coast'],
+ ['2026-12-28','06:45',0,'Breakfast & check-out','Fortaleza do Guincho','v:coast'],
+ ['2026-12-28','07:15',0,'Taxi to Lisbon Airport','Early start','leg:car-guincho-lis',{end:['2026-12-28','08:00',0],to:'p:lisbon:LIS',at:'At Lisbon Airport',bub:'Taxi to the airport'}],
+ ['2026-12-28','08:00',0,'Picking up the rental car','Lisbon Airport','p:lisbon:LIS'],
+ ['2026-12-28','08:20',0,'Lisbon → Óbidos','Road trip begins','leg:car-lis-obidos',{end:['2026-12-28','09:30',0],to:'p:portugal:Obidos',at:'Arrived in Óbidos',bub:'Driving to Óbidos'}],
+ ['2026-12-28','09:30',0,'Exploring Óbidos','Walled medieval town','p:portugal:Obidos'],
+ ['2026-12-28','11:15',0,'Óbidos → Fátima','Heading inland','leg:car-obidos-fatima',{end:['2026-12-28','12:00',0],to:'p:portugal:Fatima',at:'Arrived in Fátima',bub:'Driving to Fátima'}],
+ ['2026-12-28','12:00',0,'Sanctuary of Fátima','Fátima','p:portugal:Fatima'],
+ ['2026-12-28','14:30',0,'Fátima → Porto','Driving north past Coimbra','leg:car-fatima-porto',{end:['2026-12-28','16:45',0],to:'v:porto',at:'Arrived in Porto',bub:'Driving to Porto'}],
+ ['2026-12-28','16:45',0,'Returning the rental car','Porto','v:porto'],
+ ['2026-12-28','17:30',0,'Checking in at Hospes Infante Sagres','Porto','v:porto'],
+ ['2026-12-28','18:30',0,'Dom Luís I Bridge & Ribeira','Porto','v:porto'],
+ ['2026-12-28','20:30',0,'Dinner in Porto','Porto','v:porto'],
+ ['2026-12-29','09:00',0,'Birthday breakfast','Hospes Infante Sagres, Porto','v:porto'],
+ ['2026-12-29','11:15',0,'Crossing to Vila Nova de Gaia','Over the Douro','v:porto'],
+ ['2026-12-29','11:45',0,"Graham's Port Lodge tour & tasting",'Vila Nova de Gaia','v:porto'],
+ ['2026-12-29','13:45',0,'Lunch at Vinum','Vila Nova de Gaia','v:porto'],
+ ['2026-12-29','16:00',0,'Relaxing','Porto','v:porto'],
+ ['2026-12-29','19:30',0,'Birthday dinner at Antiqvvm','Porto · two Michelin stars','v:porto'],
+ ['2026-12-30','07:45',0,'Breakfast & check-out','Hospes Infante Sagres, Porto','v:porto'],
+ ['2026-12-30','09:31',0,'Porto → Lisbon','Campanhã to Lisboa Oriente','leg:train-porto-lis',{end:['2026-12-30','12:22',0],to:'v:lisbon',at:'Arrived in Lisbon',bub:'Train to Lisbon'}],
+ ['2026-12-30','12:45',0,'Taxi to Santiago de Alfama','Lisbon','v:lisbon'],
+ ['2026-12-30','15:00',0,'Alfama stroll','Lisbon','v:lisbon'],
+ ['2026-12-30','19:00',0,'Dinner in Alfama','Lisbon','v:lisbon'],
+ ['2026-12-31','09:00',0,'A slow morning','Santiago de Alfama, Lisbon','v:lisbon'],
+ ['2026-12-31','12:00',0,'Castelo de São Jorge','Lisbon','v:lisbon'],
+ ['2026-12-31','15:00',0,'Spa massages at the hotel','Santiago de Alfama','v:lisbon'],
+ ['2026-12-31','18:00',0,"New Year's Eve dinner at Audrey's",'Lisbon','v:lisbon'],
+ ['2026-12-31','23:15',0,'Ringing in the New Year','Alfama, Lisbon','v:lisbon'],
+ ['2027-01-01','00:00',0,'Happy New Year!','Alfama, Lisbon','v:lisbon'],
+ ['2027-01-01','11:00',0,'Champagne breakfast','Santiago de Alfama, Lisbon','v:lisbon'],
+ ['2027-01-01','12:00',0,'Belém','By Tram 28 or taxi','v:lisbon'],
+ ['2027-01-01','15:00',0,'Sunset walk along the Tagus','Lisbon','v:lisbon'],
+ ['2027-01-01','20:30',0,'Fado dinner in Alfama','Lisbon','v:lisbon'],
+ ['2027-01-02','07:00',0,'Check-out','Santiago de Alfama, Lisbon','v:lisbon'],
+ ['2027-01-02','08:00',0,'Taxi to Lisbon Airport','Lisbon','leg:car-alfama-lis',{end:['2027-01-02','08:30',0],to:'p:lisbon:LIS',at:'At Lisbon Airport',bub:'Taxi to the airport'}],
+ ['2027-01-02','11:20',0,'Lisbon → Toronto','Back across the Atlantic','leg:lis-yyz',{end:['2027-01-02','14:45',-5],to:'p:atlantic:Toronto',at:'Layover in Toronto',atp:'US preclearance, then on to Chicago',bub:'Flying to Toronto'}],
+ ['2027-01-02','18:55',-5,'Toronto → Chicago','The last flight home','leg:yyz-ord',{end:['2027-01-02','19:58',-6],to:'v:chicago',at:'Landed in Chicago!',atp:'Heading home from O’Hare',bub:'Flying home'}],
+];
+const U = (d,t,z) => { const [y,m,dd]=d.split('-').map(Number), [h,mi]=t.split(':').map(Number); return Date.UTC(y,m-1,dd,h,mi) - z*36e5; };
+const EV = RAW.map(r => { const e={d:r[0],t:r[1],z:r[2],title:r[3],place:r[4],scene:r[5],x:r[6]||{}}; e.u=U(e.d,e.t,e.z);
+ if(e.scene.startsWith('leg:')){e.leg=e.scene.slice(4); e.endU=U(...e.x.end); e.ez=e.x.end[2];} return e; });
+const START = U('2026-12-21','16:20',-6), WED = U('2026-12-19','17:00',-5), HOME = EV[EV.length-1].endU, CLOSE = U('2027-01-02','21:00',-6);
+const DAY0 = Date.UTC(2026,11,21);
+
+// ---------------- time helpers
+const VTZ = Intl.DateTimeFormat().resolvedOptions().timeZone;
+const fmtT = (ms, z) => { const d=new Date(ms + z*36e5); let h=d.getUTCHours(), m=d.getUTCMinutes(); const ap=h<12?'AM':'PM'; h=h%12||12; return `${h}:${String(m).padStart(2,'0')} ${ap}`; };
+const fmtV = ms => new Date(ms).toLocaleTimeString([], {hour:'numeric', minute:'2-digit'});
+const localDate = (ms, z) => { const d=new Date(ms+z*36e5); return [d.getUTCFullYear(), d.getUTCMonth()+1, d.getUTCDate(), d.getUTCHours()+d.getUTCMinutes()/60]; };
+const dayIdx = (ms, z) => { const [y,m,d]=localDate(ms,z); return Math.round((Date.UTC(y,m-1,d)-DAY0)/864e5); };
+const dur = ms => { ms=Math.max(0,ms); const m=Math.floor(ms/6e4), d=Math.floor(m/1440), h=Math.floor(m%1440/60), mm=m%60;
+ return d ? `${d}d ${h}h` : h ? `${h}h ${mm}m` : mm ? `${mm}m` : 'now'; };
+const DAYS = Array.from({length:15},(_,k)=>{ const i=k-2, dt=new Date(DAY0+i*864e5); return {i, wd:dt.toLocaleDateString('en-US',{weekday:'short',timeZone:'UTC'}), n:dt.getUTCDate(), mo:dt.getUTCMonth()}; });
+const SPECIAL = {'-2':'💍','-1':'🤍',3:'🎄',4:'🎅',8:'🎂',10:'🎆',11:'🥂',12:'🏠'};
+const tzOfDay = i => { const e = EV.find(e => dayIdx(e.u, e.z) === i && !e.leg) || EV.find(e => dayIdx(e.u,e.z) >= i) || EV[EV.length-1]; return e.z; };
+
+// ---------------- sun altitude (degrees)
+function sunAlt(lat, lon, ms){
+ const n=(ms-946728000000)/864e5, r=Math.PI/180;
+ const L=(280.46+0.9856474*n)%360, g=((357.528+0.9856003*n)%360)*r;
+ const lam=(L+1.915*Math.sin(g)+0.02*Math.sin(2*g))*r, eps=(23.439-4e-7*n)*r;
+ const ra=Math.atan2(Math.cos(eps)*Math.sin(lam),Math.cos(lam)), dec=Math.asin(Math.sin(eps)*Math.sin(lam));
+ const gmst=(18.697374558+24.06570982441908*n)%24, ha=(gmst*15+lon)*r-ra;
+ return Math.asin(Math.sin(lat*r)*Math.sin(dec)+Math.cos(lat*r)*Math.cos(dec)*Math.cos(ha))/r;
+}
+
+// ---------------- where are they at time T?
+function stateAt(T){
+ if (T < EV[0].u) return {pre:true, scene:'v:church', title:'Counting down to the wedding', place:'Cincinnati', z:-5, ll:PL['v:church'].ll, next:{title:'Wedding ceremony', u:WED, z:-5}, cd:true};
+ if (T >= CLOSE) return {post:true, scene:'v:chicago', title:'Home sweet home', place:'Back in Chicago after 13 days in Europe', z:-6, ll:PL['v:chicago'].ll};
+ let i = 0; for (let k=0;k<EV.length;k++) if (EV[k].u <= T) i=k;
+ const e = EV[i], nx = EV[i+1];
+ if (e.leg){
+  const L = GEO.legs[e.leg];
+  if (T < e.endU){
+   const p=(T-e.u)/(e.endU-e.u), ll=[L.a[1]+(L.b[1]-L.a[1])*p, L.a[0]+(L.b[0]-L.a[0])*p];
+   return {travel:true, e, L, p, title:e.title, place:e.place, z:p>=.5?e.ez:e.z, ll, from: (() => { const pr = EV[EV.indexOf(e)-1]; return pr ? (PL[pr.scene]?.city || PL[pr.x.to]?.city || '') : ''; })(), next:{title:e.x.at, u:e.endU, z:e.ez}, after:nx, bub:e.x.bub};
+  }
+  const to = e.x.to;
+  return {scene:to, e, title:e.x.at, place:e.x.atp || PL[to].city, z:e.ez, ll:PL[to].ll, next: nx || {title:'Home sweet home', u:CLOSE, z:-6}, arrived:true};
+ }
+ const [,,,hr] = localDate(T, e.z);
+ const quiet = !nx || nx.u - T > 2*36e5;
+ const sleeping = e.x.sleep ? true : (T - e.u >= 2.5*36e5) && (hr >= 22.5 || hr < 7) && quiet && PL[e.scene].hotel;
+ const morning = !sleeping && !e.x.sleep && PL[e.scene].hotel && PL[e.scene].hotel !== 'home' && T - e.u >= 6*36e5 && hr >= 7 && hr < 12;
+ const cd = e.x.cd && T < WED;
+ return {scene:e.scene, e, title:sleeping ? 'Fast asleep' : morning ? 'Rise and shine' : e.title, place: sleeping ? (e.x.sleep ? e.place : PL[e.scene].hotel==='home' ? 'At home' : PL[e.scene].hotel) : morning ? PL[e.scene].hotel : e.place, z:e.z, ll:PL[e.scene].ll, next: cd ? {title:'Wedding ceremony', u:WED, z:-5} : nx, sleeping, cd};
+}
+
+// ---------------- scene loading
+const cache = {};
+async function svgText(name){
+ if (!cache[name]) cache[name] = fetch(`scenes/${name}.svg`).then(r => r.text()).then(t => t.replace(/^<svg[^>]*>/,'').replace(/<\/svg>\s*$/,''));
+ return cache[name];
+}
+let shownBg = '';
+async function setBg(name){
+ if (name === shownBg) return; shownBg = name;
+ const t = await svgText(name); if (shownBg === name) $('bg').innerHTML = t;
+}
+
+// ---------------- outfits by local day
+// the red-wine toast during the Graham's Port Lodge tour & tasting (Dec 29, 11:45 AM–1:45 PM Porto time)
+const WINE = [U('2026-12-29','11:45',0), U('2026-12-29','13:45',0)];
+// Katie is a "locked character" until the ceremony starts: 5:00 PM ET, Dec 19 (by the moment shown, so scrubbing back re-locks)
+const REVEAL = U('2026-12-19','17:00',-5);
+const outfit = (T, z) => { if (T >= WINE[0] && T < WINE[1]) return 'wine'; const i = dayIdx(T, z); const k = i===3?'eve': i===4?'xmas': i===8?'bday': (i===10||i===11)?'nye':'base'; return (k==='base' && T < REVEAL) ? 'base-locked' : k; };
+const IMG_AR = GEO.cp.ar, BODY = GEO.cp.body, AX = GEO.cp.ax, FOOT = GEO.cp.foot;
+function couple(kind, bodyH){
+ const h = bodyH / BODY, w = h*IMG_AR;
+ return `<image href="img/${kind}.webp" x="${(-w*AX).toFixed(1)}" y="${(-h*(1-FOOT)).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}"/>`;
+}
+// bubble below a point, tail pointing up at it (used while asleep, when the building can sit high in the scene)
+function sayUp(text, tx, ty, night){
+ const lines = wrap(text, 22), w = Math.max(...lines.map(l=>l.length))*6.7 + 26, h = lines.length*16 + 16, f = night?'#1f2750':'#fff', ink = night?'#f1eaff':'#5a2a35';
+ const bx = Math.max(w/2+8, Math.min(358-w/2, tx + 10)), top = ty + 30, base = Math.max(bx-w/2+14, Math.min(bx+w/2-14, tx));
+ const tail = `M${base-8} ${top+1} L${tx} ${ty+8} L${base+8} ${top+1}Z`;
+ const tx2 = lines.map((l,i)=>`<text x="${bx.toFixed(1)}" y="${(top + 21 + i*16).toFixed(1)}" text-anchor="middle" font-family="Fredoka" font-weight="600" font-size="12.5" fill="${ink}">${ESC(l)}</text>`).join('');
+ return `<g filter="url(#drop)"><rect x="${(bx-w/2).toFixed(1)}" y="${top.toFixed(1)}" width="${w.toFixed(1)}" height="${h}" rx="13" fill="${f}"/><path d="${tail}" fill="${f}"/>${tx2}</g>`;
+}
+function bubbleOld(x, y, text, night, side){
+ if (y < 212) { y = 212; side = side || (x > 183 ? 1 : -1); }
+ const w = text.length*6.4 + 28, bx = Math.max(w/2+12, Math.min(354 - w/2, x)), f = night?'#1f2750':'#fff';
+ const tail = Math.max(bx - w/2 + 14, Math.min(bx + w/2 - 14, x - 30));
+ const tl = side ? (side > 0 ? `M${(bx-w/2+2).toFixed(1)} ${(y-6).toFixed(1)} L${(bx-w/2-11).toFixed(1)} ${(y+4).toFixed(1)} L${(bx-w/2+2).toFixed(1)} ${(y+6).toFixed(1)}Z` : `M${(bx+w/2-2).toFixed(1)} ${(y-6).toFixed(1)} L${(bx+w/2+11).toFixed(1)} ${(y+4).toFixed(1)} L${(bx+w/2-2).toFixed(1)} ${(y+6).toFixed(1)}Z`)
+  : `M${(tail-7).toFixed(1)} ${(y+16).toFixed(1)} L${tail.toFixed(1)} ${(y+27).toFixed(1)} L${(tail+7).toFixed(1)} ${(y+16).toFixed(1)}Z`;
+ return `<g filter="url(#drop)"><rect x="${(bx-w/2).toFixed(1)}" y="${(y-17).toFixed(1)}" width="${w.toFixed(1)}" height="34" rx="12" fill="${f}"/>
+ <path d="${tl}" fill="${f}"/>
+ <text x="${bx.toFixed(1)}" y="${(y+4.5).toFixed(1)}" text-anchor="middle" font-family="Fredoka" font-weight="600" font-size="12.5" fill="${night?'#f1eaff':'#5a2a35'}">${ESC(text)}</text></g>`;
+}
+function wrap(text, max){ const words=text.split(' '); const lines=['']; for (const w of words){ const L=lines[lines.length-1]; if ((L+' '+w).trim().length > max && L) lines.push(w); else lines[lines.length-1]=(L+' '+w).trim(); } return lines.slice(0,2); }
+// speech bubble pointing at (tx,ty), the couple's heads
+function say(text, tx, ty, night){
+ const lines = wrap(text, 22), w = Math.max(...lines.map(l=>l.length))*6.7 + 26, h = lines.length*16 + 16, f = night?'#1f2750':'#fff', ink = night?'#f1eaff':'#5a2a35';
+ let bx = Math.max(w/2+8, Math.min(358-w/2, tx + w/2 - 18)), top = ty - 30 - h, tail;
+ if (top >= 212) {
+  const tip = [tx, ty-6], base = Math.max(bx-w/2+14, Math.min(bx+w/2-14, tx+8));
+  tail = `M${base-8} ${top+h-1} L${tip[0]} ${tip[1]} L${base+8} ${top+h-1}Z`;
+ } else {
+  const right = tx < 183; bx = right ? Math.min(358-w/2, tx + 46 + w/2) : Math.max(w/2+8, tx - 46 - w/2); top = Math.max(212, ty - h/2);
+  const ex = right ? bx - w/2 + 1 : bx + w/2 - 1, my = top + h/2;
+  tail = `M${ex} ${my-7} L${right ? tx+16 : tx-16} ${ty} L${ex} ${my+7}Z`;
+ }
+ const tx2 = lines.map((l,i)=>`<text x="${bx.toFixed(1)}" y="${(top + 21 + i*16).toFixed(1)}" text-anchor="middle" font-family="Fredoka" font-weight="600" font-size="12.5" fill="${ink}">${ESC(l)}</text>`).join('');
+ return `<g filter="url(#drop)"><rect x="${(bx-w/2).toFixed(1)}" y="${top.toFixed(1)}" width="${w.toFixed(1)}" height="${h}" rx="13" fill="${f}"/><path d="${tail}" fill="${f}"/>${tx2}</g>`;
+}
+function zzz(x, y){ return `<g transform="translate(${x},${y})"><text class="zz" font-size="15">z</text><text class="zz" x="11" y="-12" style="font-size:19px">z</text><text class="zz" x="25" y="-27" style="font-size:24px">Z</text></g>`; }
+const pathD = pts => 'M' + pts.map(p => p[0]+' '+p[1]).join(' L');
+function along(pts, p){
+ const seg=[]; let tot=0; for(let i=1;i<pts.length;i++){const L=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]); seg.push(L); tot+=L;}
+ let d=tot*p, done=[pts[0]];
+ for(let i=1;i<pts.length;i++){ if(d<=seg[i-1]){const t=d/seg[i-1]; const q=[pts[i-1][0]+(pts[i][0]-pts[i-1][0])*t, pts[i-1][1]+(pts[i][1]-pts[i-1][1])*t]; done.push(q); return {q, done, dir:pts[i][0]-pts[i-1][0]};} d-=seg[i-1]; done.push(pts[i]); }
+ return {q:pts[pts.length-1], done, dir:pts[pts.length-1][0]-pts[pts.length-2][0]};
+}
+
+
+const SAY = {
+ '2026-12-14 00:00':'Can’t believe it’s almost time!', '2026-12-19 17:00':'We did it! Mr. & Mrs. Babicke!',
+ 'leg:car-church-club':'Party time! Honk if you love us!', 'arr:car-church-club':'Dancing the night away!',
+ 'leg:car-club-lytle':'What a night. Bedtime!', 'arr:car-club-lytle':'Goodnight, everyone!',
+ 'leg:car-cin-ord':'Road trip to O’Hare!', 'arr:car-cin-ord':'Made it to Chicago!', '2026-12-20 16:00':'Camping out at the gate',
+ '2026-12-21 13:20':'Passports? Check. Let’s go!', 'leg:ord-vie':'See you in Europe!', 'arr:ord-vie':'Guten Morgen, Vienna!',
+ '2026-12-22 10:00':'Bags dropped. Time to explore!', '2026-12-22 12:30':'Coffee and cake for lunch? Yes.',
+ '2026-12-22 14:00':'Look at all these lights!', '2026-12-22 15:00':'Quick jet-lag nap…', '2026-12-22 18:00':'First dinner abroad as newlyweds!',
+ '2026-12-22 20:15':'Mulled wine and twinkle lights!', '2026-12-23 09:40':'A little history before brunch',
+ '2026-12-23 10:00':'Following our guide around Vienna', '2026-12-23 12:30':'The famous Sachertorte!', '2026-12-23 13:30':'Another market? Don’t mind if we do',
+ '2026-12-23 18:15':'Wow, look at this church!', '2026-12-23 18:30':'The whole church is glowing!', '2026-12-23 19:05':'Fueling up before the concert',
+ '2026-12-23 20:30':'Shh… the concert’s starting', '2026-12-24 08:00':'Christmas Eve breakfast!', '2026-12-24 09:00':'Saying goodbye to Vienna',
+ '2026-12-24 10:30':'Off to catch our train!', 'leg:train-vie-szg':'Next stop, Salzburg!', 'arr:train-vie-szg':'Hello, Salzburg!',
+ '2026-12-24 13:53':'Checking into Hotel Goldgasse', '2026-12-24 14:20':'Warm bread from St. Peter’s!', '2026-12-24 14:35':'Up the hill we go!',
+ '2026-12-24 15:00':'A Christmas Eve concert in a castle!', '2026-12-24 17:00':'Salzburg at dusk is magic', '2026-12-24 20:00':'Merry Christmas Eve dinner!',
+ '2026-12-24 22:00':'Off to Midnight Mass', '2026-12-25 08:30':'Merry Christmas, everyone!', '2026-12-25 11:00':'Wandering the Old Town',
+ '2026-12-25 12:30':'Christmas lunch, Austrian style', '2026-12-25 14:30':'Strolling through Mirabell Gardens', '2026-12-25 16:00':'One more Christmas market!',
+ '2026-12-25 19:30':'Christmas dinner for two', '2026-12-26 07:00':'Auf Wiedersehen, Salzburg!', 'leg:car-szg-muc':'Cruising through Bavaria',
+ 'arr:car-szg-muc':'Next stop: Portugal!', 'leg:muc-lis':'Olá, Portugal, here we come!', 'arr:muc-lis':'We made it to Lisbon!',
+ 'leg:car-lis-guincho':'To the coast we go!', 'arr:car-lis-guincho':'Hello, ocean!', '2026-12-26 16:30':'We’re staying in a fortress!',
+ '2026-12-26 20:00':'Seafood by the sea!', '2026-12-27 08:30':'Breakfast with an ocean view', '2026-12-27 09:30':'Walking along Guincho Beach',
+ 'leg:car-guincho-sintra':'Up into the Sintra hills!', 'arr:car-guincho-sintra':'Welcome to fairy-tale land', '2026-12-27 11:00':'Down the Initiation Well!',
+ '2026-12-27 12:45':'Lunch in the hills', '2026-12-27 14:15':'This palace is SO colorful!', 'leg:car-pena-cabo':'Chasing the sunset',
+ 'arr:car-pena-cabo':'The edge of Europe!', '2026-12-27 17:00':'Sunset at the edge of Europe', '2026-12-27 20:00':'Dinner with the waves crashing',
+ '2026-12-28 06:45':'Early start today!', 'leg:car-guincho-lis':'Off to grab our rental car', 'arr:car-guincho-lis':'Airport, round two',
+ '2026-12-28 08:00':'Keys in hand. Road trip!', 'leg:car-lis-obidos':'Road trip to Óbidos!', 'arr:car-lis-obidos':'Inside the castle walls!',
+ '2026-12-28 09:30':'Walking the medieval walls', 'leg:car-obidos-fatima':'On to Fátima', 'arr:car-obidos-fatima':'Here in Fátima',
+ '2026-12-28 12:00':'A peaceful stop in Fátima', 'leg:car-fatima-porto':'Northbound to Porto!', 'arr:car-fatima-porto':'Olá, Porto!',
+ '2026-12-28 16:45':'Bye-bye, rental car', '2026-12-28 17:30':'Checking into our hotel', '2026-12-28 18:30':'Crossing the Dom Luís I Bridge',
+ '2026-12-28 20:30':'Dinner in Porto', '2026-12-29 09:00':'Happy birthday, Katie!', '2026-12-29 11:15':'Over the river to Gaia',
+ '2026-12-29 11:45':'Cheers! Port tasting time', '2026-12-29 13:45':'Lunch with a view of the Douro', '2026-12-29 16:00':'Resting up before dinner',
+ '2026-12-29 19:30':'Birthday dinner for the birthday girl!', '2026-12-30 07:45':'Tchau, Porto!', 'leg:train-porto-lis':'All aboard for Lisbon!',
+ 'arr:train-porto-lis':'Hello, Lisbon!', '2026-12-30 12:45':'Off to our Alfama hotel', '2026-12-30 15:00':'Getting lost in Alfama',
+ '2026-12-30 19:00':'Dinner in Alfama', '2026-12-31 09:00':'Taking it slow this morning', '2026-12-31 12:00':'Castle views over Lisbon!',
+ '2026-12-31 15:00':'Spa time. Pure bliss.', '2026-12-31 18:00':'Our last dinner of 2026!', '2026-12-31 23:15':'Countdown to 2027!',
+ '2027-01-01 00:00':'Happy New Year, everyone!', '2027-01-01 11:00':'Champagne breakfast!', '2027-01-01 12:00':'Pastéis de Belém, here we come!',
+ '2027-01-01 15:00':'Sunset along the Tagus', '2027-01-01 20:30':'Fado night in Alfama', '2027-01-02 07:00':'Time to head home…',
+ 'leg:car-alfama-lis':'Off to the airport', 'arr:car-alfama-lis':'Adeus, Portugal!', 'leg:lis-yyz':'Back across the Atlantic!',
+ 'arr:lis-yyz':'Quick stop in Toronto', 'leg:yyz-ord':'Last flight home!', 'arr:yyz-ord':'Home sweet Chicago!',
+};
+const sayFor = s => s.pre ? 'Counting down the days!' : s.post ? 'Thanks for following along!' : s.sleeping ? 'Goodnight, everyone!' : s.title==='Rise and shine' ? 'Good morning!' :
+ s.travel ? (SAY['leg:'+s.e.leg] || s.e.x.bub) : s.arrived ? (SAY['arr:'+s.e.leg] || s.title) : (SAY[s.e.d+' '+s.e.t] || s.title);
+
+// ---------------- draw
+let S = null;
+function draw(T){
+ const s = stateAt(T); S = s;
+ const night = sunAlt(s.ll[0], s.ll[1], T) < -0.833;
+ $('app').classList.toggle('night', night);
+ const kind = outfit(T, s.z);
+ let bg, route='', actors=''; ANCH = null;
+ if (lastShownT !== null && lastShownT < REVEAL && T >= REVEAL) unlockPending = true;
+ lastShownT = T;
+ if (s.travel){
+  const L = s.L; bg = 'map-' + L.view;
+  const a = along(L.pts, s.p), V = GEO.veh[L.mode];
+  route = `<path d="${pathD(L.pts)}" fill="none" stroke="#7a2e3a" stroke-width="2.4" stroke-dasharray="2 6" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>
+   <path d="${pathD(a.done)}" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/><path d="${pathD(a.done)}" fill="none" stroke="#7a2e3a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>`;
+  // one sprite: the vehicle with the two of us sitting on top. Its bottom (wheels, or the plane's belly) sits on the
+  // route; it stays inside the map's artwork, and the bubble points at our heads.
+  const d = a.dir < 0 ? -1 : 1, sc = L.view==='atlantic' ? .85 : 1, air = L.mode==='plane' ? 46 : 0;
+  const AR = GEO.art['map-' + L.view] || [0, 0, 366, 776];
+  const w = V.w*sc, h = w*V.ar, qx = Math.max(AR[0] + w/2 + 4, Math.min(AR[2] - w/2 - 4, a.q[0])), top = a.q[1] - h - air;
+  if (air) { const sx = Math.max(AR[0] + 46*sc + 6, Math.min(AR[2] - 46*sc - 6, a.q[0])); actors += `<ellipse cx="${sx.toFixed(1)}" cy="${a.q[1]+4}" rx="${46*sc}" ry="${7*sc}" fill="#1d2433" opacity=".16" filter="url(#soft)"/><path d="M${a.q[0]} ${a.q[1]} L${qx.toFixed(1)} ${a.q[1]-air}" stroke="#fff" stroke-dasharray="2 3" opacity=".6"/>`; }
+  else actors += `<ellipse cx="${qx.toFixed(1)}" cy="${a.q[1]-1}" rx="${w*.42}" ry="${3.5*sc}" fill="#1d2433" opacity=".22" filter="url(#soft)"/>`;
+  actors += `<g class="${air?'bob':''}"><g transform="translate(${qx.toFixed(1)},${top.toFixed(1)}) scale(${d},1)"><image href="img/${L.mode}.webp" x="${(-w/2).toFixed(1)}" y="0" width="${w.toFixed(1)}" height="${h.toFixed(1)}"/></g></g>`;
+  actors += say(sayFor(s), qx + d*(V.hx - .5)*w, top + 2, night);
+ } else {
+  const sc = s.scene;
+  if (sc.startsWith('v:')){
+   const nm = sc.slice(2); bg = `${nm}-${night?'night':'day'}`;
+   const [x,y] = GEO.spots[nm], bh = 168;
+   if (s.sleeping){
+    // asleep: we're off screen; the zzz's float up from our building, its window glows at night, and the bubble points at it
+    const [zx, zy] = (night ? GEO.zzzn : GEO.zzz)[nm] || [x, y - 120]; ANCH = [zx, zy];
+    actors = (night ? `<circle class="glow" cx="${zx}" cy="${zy}" r="17" fill="url(#winglow)"/>` : '')
+     + zzz(zx - 4, zy - 8) + sayUp(sayFor(s), zx, zy, night);
+   } else {
+    actors = `<ellipse cx="${x+8}" cy="${y+2}" rx="58" ry="8" fill="#1d2433" opacity=".18" filter="url(#soft)"/><g transform="translate(${x},${y})">${couple(kind, bh)}</g>`;
+    actors += say(sayFor(s), x + 4, y - bh*.86, night);
+   }
+  } else {
+   const [, view, pin] = sc.split(':'); bg = 'map-' + view;
+   const [px0,y] = GEO.pins[view][pin], bh = 96, x = Math.max(44, Math.min(322, px0));
+   actors = `<g transform="translate(${x},${y})">${couple(kind, bh)}</g>` + say(sayFor(s), x + 2, y - bh*.86, night);
+  }
+ }
+ setBg(bg); ART = GEO.art[bg] || [0, 0, 366, 776];
+ $('dark').innerHTML = (night && bg.startsWith('map-')) ? '<rect x="-400" y="-600" width="1200" height="2000" fill="#0b1030" opacity=".45"/>' : '';
+ if ($('route').dataset.h !== route){ $('route').innerHTML = route; $('route').dataset.h = route; }
+ if ($('actors').dataset.h !== actors){ $('actors').innerHTML = actors; $('actors').dataset.h = actors; }
+ card(T, s, night); chrome(T, s);
+ fxConfig(T, s, night);
+ camera();
+ if (unlockPending){ unlockPending = false; if (!s.travel && !s.sleeping) requestAnimationFrame(unlockFx); }
+}
+// ---------------- character unlock: golden sparkles burst around the couple when Katie is revealed
+let lastShownT = null, unlockPending = false;
+function unlockFx(){
+ const app = $('app'), A = app.getBoundingClientRect(), img = $('actors').querySelector('image'); if (!img) return;
+ const r = img.getBoundingClientRect(), cx = r.left + r.width/2 - A.left, cy = r.top + r.height*.45 - A.top;
+ const box = document.createElement('div'); box.className = 'unlock'; box.style.left = cx + 'px'; box.style.top = cy + 'px';
+ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let h = reduce ? '' : '<i class="flash"></i>';
+ if (!reduce) for (let i = 0; i < 26; i++){ const a = i/26*Math.PI*2 + Math.random()*.3, d = 60 + Math.random()*90, sz = 8 + Math.random()*12;
+  h += `<b style="--x:${(Math.cos(a)*d).toFixed(0)}px;--y:${(Math.sin(a)*d*1.2).toFixed(0)}px;--s:${sz.toFixed(0)}px;animation-delay:${(Math.random()*.25).toFixed(2)}s">✦</b>`; }
+ h += '<em>✨ Bride unlocked! ✨</em>';
+ box.innerHTML = h; app.appendChild(box); setTimeout(() => box.remove(), 2600);
+}
+
+// ---------------- camera: keep the couple + their bubble inside the clear area between header and card,
+// showing only the painted artwork (ART = its rectangle). When everything can't fit, the camera zooms out
+// only as far as the artwork reaches; the rest is made up by drawing the characters a little smaller.
+let CAM = null, ART = [0, 0, 366, 776], ANCH = null;
+function camera(){
+ const st = $('stage'), R = st.getBoundingClientRect(), W = R.width, H = R.height; if (!W || !H) return;
+ const g = $('actors');
+ let bb; try { bb = g.getBBox(); } catch(e) { return; } if (!bb || !bb.width) { g.removeAttribute('transform'); return; }
+ const vis = el => el && !el.hidden && el.offsetParent !== null ? el.getBoundingClientRect() : null;
+ let sT = 0; for (const el of [document.querySelector('header.top'), $('banner'), $('row2')]) { const r = vis(el); if (r && r.height) sT = Math.max(sT, r.bottom - R.top); }
+ const cr = vis(document.querySelector('section.card')); let sB = cr ? cr.top - R.top : H;
+ sT += 6; sB -= 6; const sL = 4, sR = W - 4, pad = 4;
+ const k1 = Math.max(W/366, H/776);
+ const [ax0, ay0, ax1, ay1] = ART;
+ const zNeed = Math.max(1, (bb.height + 2*pad)*k1/Math.max(40, sB - sT), (bb.width + 2*pad)*k1/Math.max(40, sR - sL));
+ const zArt = Math.min((ax1 - ax0)*k1/W, (ay1 - ay0)*k1/H);       // widest view that is still all artwork
+ const z = Math.max(.5, Math.min(zNeed, zArt, 1.7));
+ const sc = Math.max(.6, Math.min(1, z/zNeed));                      // shrink the characters for what's left
+ const [px, py] = ANCH || [bb.x + bb.width/2, bb.y + bb.height];     // asleep: shrink toward the glowing window
+ if (sc < .999) g.setAttribute('transform', `translate(${px.toFixed(1)},${py.toFixed(1)}) scale(${sc.toFixed(3)}) translate(${(-px).toFixed(1)},${(-py).toFixed(1)})`); else g.removeAttribute('transform');
+ const b0x = px + (bb.x - px)*sc - pad, b0y = py + (bb.y - py)*sc - pad, bw = bb.width*sc + 2*pad, bh = bb.height*sc + 2*pad;
+ const vw = 366*z, vh = 776*z, k = k1/z, visW = W/k, visH = H/k;
+ // preferred position, then the box's safe-area limits, then the artwork's edges (those always win)
+ const fit = (def, lo, hi, amin, amax) => { const c = v => Math.max(amin, Math.min(Math.max(amin, amax), v)); let v = c(def); if (hi >= lo) v = Math.max(lo, Math.min(hi, v)); else v = hi; return c(v); };
+ // the info card and day strip are opaque, so the view may run past the art's bottom edge by what they hide
+ const hidB = Math.max(0, H - (sB + 6))/k;
+ const visTop = fit((776 - visH)/2, b0y + bh - sB/k, b0y - sT/k, ay0, ay1 - visH + hidB);
+ const visLeft = fit((366 - visW)/2, b0x + bw - sR/k, b0x - sL/k, ax0, ax1 - visW);
+ const vx = visLeft - (vw - visW)/2, vy = visTop - (vh - visH)/2;
+ if (CAM && Math.abs(CAM[0]-vx) < 5 && Math.abs(CAM[1]-vy) < 5 && Math.abs(CAM[2]-vw) < 4) return;
+ CAM = [vx, vy, vw, vh]; st.setAttribute('viewBox', CAM.map(v => v.toFixed(1)).join(' '));
+}
+addEventListener('resize', () => { CAM = null; camera(); });
+$('cdmin').onclick = () => { cdMin = !cdMin; try { localStorage.setItem('cdMin', cdMin ? '1' : '0'); } catch(e) {} CAM = null; draw(curT()); };
+const bubbleText = s => { let t = (s.pre ? 'Counting down!' : s.post ? 'Home sweet home' : s.title).replace(/ at (The Leo Grand|Fortaleza do Guincho|Hospes Infante Sagres)$/, '');
+ if (t.length > 32) { t = t.slice(0, 31); t = t.slice(0, t.lastIndexOf(' ')).replace(/[\s&,·-]+$/, '') + '…'; } return t; };
+
+let cdMin = false; try { cdMin = localStorage.getItem('cdMin') === '1'; } catch(e) {}
+function card(T, s, night){
+ const live = mode === 'live';
+ $('live').textContent = live ? '● LIVE' : '↺ Back to Now'; $('live').classList.toggle('off', !live);
+ const m = s.travel ? {plane:'in the air', train:'on the train', car:'on the road', carwhite:'in the white car'}[s.L.mode] : '';
+ $('tag').textContent = (live ? 'Right now' : 'Right then') + (m ? ' · ' + m : '');
+ $('now').textContent = s.title; $('place').textContent = s.place;
+ $('progw').hidden = !s.travel;
+ if (s.travel){ const e=s.e, pc=Math.round(s.p*100); $('bar').style.width=pc+'%'; $('pp').textContent=pc+'%';
+  $('p0').textContent = (e.leg.includes('lis-yyz')||e.leg==='muc-lis'||e.leg==='ord-vie'||e.leg==='yyz-ord' ? 'Took off ' : 'Left ') + fmtT(e.u, e.z);
+  $('p1').textContent = 'Arrives ' + fmtT(e.endU, e.ez) + (e.ez !== e.z ? ' local' : ''); }
+ const n = s.pre ? {title:'Wheels up from O’Hare', u:START, z:-6} : s.next;
+ if (s.post){ $('nx').textContent='Thanks for following along!'; $('nxt').textContent=''; $('cd').textContent='13 days'; }
+ else if (n){ $('nx').textContent = n.title; const sameDay = dayIdx(n.u, n.z) === dayIdx(T, s.z);
+  $('nxt').textContent = '· ' + (n.title==='Happy New Year!' ? 'at ' : sameDay ? '' : n.u - T > 6*864e5 ? new Date(n.u + n.z*36e5).toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'}) + ', ' : 'tomorrow ') + fmtT(n.u, n.z);
+  $('cd').textContent = s.pre ? 'in ' + dur(n.u - T) : 'in ' + dur(n.u - T); }
+ $('brecap').hidden = !s.post;
+ $('bigcd').hidden = !s.cd;
+ $('cdmin').hidden = !s.cd; $('cdmin').textContent = cdMin ? '+ Show countdown' : '– Minimize'; $('cdmin').setAttribute('aria-expanded', String(!cdMin));
+ document.querySelector('.card').classList.toggle('min', !s.cd || cdMin);
+ $('sbar').style.width = s.travel ? Math.round(s.p*100)+'%' : '0';
+ if (s.cd){ const ms=Math.max(0,WED-T), d=Math.floor(ms/864e5), h=Math.floor(ms%864e5/36e5), m=Math.floor(ms%36e5/6e4), sec=Math.floor(ms%6e4/1e3);
+  $('bigcd').innerHTML = [[d,'days'],[h,'hours'],[m,'min'],[sec,'sec']].map(([v,l])=>`<div><b>${String(v).padStart(2,'0')}</b><span>${l}</span></div>`).join('');
+  $('cd').textContent = 'Sat 5:00 PM ET'; $('nxt').textContent = ''; $('nx').textContent = 'Wedding ceremony'; }
+ $('mini').textContent = s.cd ? dur(WED-T) + ' to go' : $('cd').textContent;
+}
+
+function chrome(T, s){
+ $('lt').textContent = fmtT(T, s.z);
+ const REG = {austria:'in Austria', bavaria:'in Bavaria', portugal:'in Portugal', lisbon:'near Lisbon', midwest:'on the road', cincy:'in Cincinnati'};
+ $('lz').textContent = s.travel ? (s.L.mode==='plane' ? `${s.p < .5 ? s.from : (PL[s.e.x.to]?.city || '')} time` : REG[s.L.view] || '') : s.pre||s.post ? 'in Chicago' : 'in ' + (PL[s.scene]?.city || '');
+ const di = dayIdx(T, s.z);
+ $('wd').textContent = new Date(T + s.z*36e5).toLocaleDateString('en-US', {weekday:'long', timeZone:'UTC'});
+ $('dd').textContent = s.post ? 'Trip complete' : di===-2 ? 'Wedding day' : di===-1 ? 'Just married' : (s.pre || di < -2) ? 'Wedding week' : `Day ${di+1} of 13`;
+ // banner
+ const [,, , hr] = localDate(T, s.z); let b = null;
+ const minsTo27 = (U('2027-01-01','00:00',0) - T)/6e4;
+ if (s.pre || di < -2) b = ['💍 Countdown to the wedding!', 'linear-gradient(90deg,#c45f7a,#d9a35a)'];
+ else if (di===-2) b = [T < WED ? '💍 Wedding day! Ceremony at 5:00 PM' : '💍 Just married! 🎉', 'linear-gradient(90deg,#c45f7a,#d9a35a)'];
+ else if (di===-1) b = [s.travel && s.L.view==='midwest' || s.scene==='v:ohare' ? '🤍 Just married · honeymoon starts tomorrow!' : '💍 Just married! 🎉', 'linear-gradient(90deg,#c45f7a,#d9a35a)'];
+ else if (s.post) b = ['Home sweet home! 🏠', 'linear-gradient(90deg,#2f6b4f,#5b8fbf)'];
+ else if (di===0) b = ['✈️ The honeymoon begins!', 'linear-gradient(90deg,#7a2e3a,#c45f7a)'];
+ else if (di===3) b = ['🎄 Merry Christmas Eve! ✨', 'linear-gradient(90deg,#2f6b4f,#b8403f)'];
+ else if (di===4) b = ['🎅 Merry Christmas from Salzburg! 🎄', 'linear-gradient(90deg,#2f6b4f,#b8403f)'];
+ else if (di===8) b = ['🎂 Happy 29th Birthday, Katie! 🎉', 'linear-gradient(90deg,#d9607a,#e8a04e)'];
+ else if (di===10) b = [minsTo27 <= 60 && minsTo27 > 0 ? `🎆 ${Math.ceil(minsTo27)} minute${Math.ceil(minsTo27)>1?'s':''} to 2027! 🥂` : "🥂 New Year's Eve in Lisbon ✨", 'linear-gradient(90deg,#5a3fa0,#c9902e)'];
+ else if (di===11) b = ['🎆 Happy New Year 2027! 🥂', 'linear-gradient(90deg,#5a3fa0,#c9902e)'];
+ else if (di===12) b = ['Heading home today ✈️', 'linear-gradient(90deg,#2f6b4f,#5b8fbf)'];
+ $('banner').hidden = !b; if (b){ $('banner').textContent = b[0]; $('banner').style.background = b[1]; }
+ $('row2').style.top = (b ? 166 : 124) + 'px';
+ // music
+ const mk = (di===3||di===4) ? 'xmas' : (di===10||di===11) ? 'ny' : (di===-2||di===-1) ? 'wed' : di===8 ? 'bday' : null;
+ $('music').hidden = !mk || s.post;
+ // music plays on its own on music days (unless the viewer turned it off); the button turns it off / back on
+ if (mk !== musicKind){ stopMusic(); musicKind = mk; if (mk && musicOn && !s.post) setTimeout(startMusic, 0); }
+ $('music').textContent = musicOn ? '🔇 Turn off music' : mk==='xmas' ? '♪ Play Christmas music' : mk==='wed' ? '♪ Play wedding music' : mk==='bday' ? '♪ Play birthday music' : '♪ Play New Year music';
+ $('music').classList.toggle('on', musicOn);
+ // day chips
+ const nowDi = dayIdx(Date.now(), stateAt(Date.now()).z);
+ [...$('days').children].forEach(c=>{ const i=+c.dataset.i, lk = !UNLOCK && Date.now() < CLOSE && i > nowDi; c.classList.toggle('on', !s.post && i===di); c.classList.toggle('today', i===nowDi); c.classList.toggle('lock', lk); c.setAttribute('aria-disabled', String(lk)); });
+ if (mode==='live' || dragging===false) { const mins = Math.round(hr*60); if (!dragging) $('slider').value = mins; }
+}
+
+// ---------------- particles: snow, confetti, fireworks
+const cv = $('fx'), cx = cv.getContext('2d'); let FX = {snow:0, confetti:0, fireworks:0}, parts=[], bursts=[];
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function fxConfig(T, s, night){
+ const [,, , hr] = localDate(T, s.z), di = dayIdx(T, s.z);
+ const cincy = s.cd || ['v:church','v:club','v:lytle'].includes(s.scene) || (s.travel && s.L.view==='cincy');
+ FX.snow = cincy ? 1 : 0;
+ FX.confetti = (di===8 && !s.travel && !s.sleeping) || (T >= WED && T < U('2026-12-20','00:20',-5)) ? 1 : 0; FX.wed = T >= WED && T < U('2026-12-20','00:20',-5);
+ FX.fireworks = !s.travel && ((di===10 && hr >= 23) || (di===11 && hr < 1.5)) ? 1 : 0;
+ if (RM) frame(0, true);
+}
+function resize(){ const r=cv.getBoundingClientRect(), dpr=Math.min(2,devicePixelRatio||1); cv.width=r.width*dpr; cv.height=r.height*dpr; cx.setTransform(dpr,0,0,dpr,0,0); }
+new ResizeObserver(resize).observe(cv); resize();
+const rnd = (a,b) => a + Math.random()*(b-a);
+function frame(t, once){
+ const W = cv.clientWidth, H = cv.clientHeight; cx.clearRect(0,0,W,H);
+ const want = {snow: FX.snow*130, confetti: FX.confetti*45};
+ for (const k in want){ let have = parts.filter(p=>p.k===k).length; while (have < want[k]){ parts.push(spawn(k, W, H, true)); have++; } }
+ parts = parts.filter(p => want[p.k] > 0);
+ for (const p of parts){
+  if (p.k==='snow'){ cx.fillStyle='rgba(255,255,255,.95)'; cx.beginPath(); cx.arc(p.x,p.y,p.r,0,7); cx.fill(); p.y+=p.v; p.x+=Math.sin((p.y+p.ph)/30)*.5; }
+  else { cx.save(); cx.translate(p.x,p.y); cx.rotate(p.a); cx.fillStyle=p.c; cx.fillRect(-3,-1.5,6,3); cx.restore(); p.y+=p.v; p.a+=.05; p.x+=Math.sin((p.y+p.ph)/40)*.4; }
+  if (p.y > H*.86) Object.assign(p, spawn(p.k, W, H, false));
+ }
+ if (FX.fireworks){
+  if (Math.random() < (once?1:.035) && bursts.length < 6) { const bx=rnd(W*.15,W*.85), by=rnd(H*.22,H*.45), col=['#ff7aa8','#ffd166','#7ad7ff','#b388ff','#9bff9b'][Math.floor(rnd(0,5))]; bursts.push({x:bx,y:by,c:col,age:0,ps:Array.from({length:40},(_,i)=>({a:i/40*6.283,v:rnd(1.4,2.6)}))}); }
+  for (const b of bursts){ b.age++; const al=Math.max(0,1-b.age/70); cx.fillStyle=b.c; cx.globalAlpha=al;
+   for (const q of b.ps){ const d=q.v*b.age*.9; cx.beginPath(); cx.arc(b.x+Math.cos(q.a)*d, b.y+Math.sin(q.a)*d + b.age*b.age*.006, 1.7, 0, 7); cx.fill(); } cx.globalAlpha=1; }
+  bursts = bursts.filter(b => b.age < 70);
+ } else bursts = [];
+ if (!once && !RM) requestAnimationFrame(frame);
+}
+function spawn(k, W, H, init){
+ const top = 150, y = init ? rnd(top, H*.86) : top - 10;
+ if (k==='snow') return {k, x:rnd(0,W), y, v:rnd(.5,1.4), r:rnd(1,3), ph:rnd(0,100)};
+ return {k, x:rnd(0,W), y, v:rnd(.6,1.3), a:rnd(0,6), ph:rnd(0,100), c:(FX.wed?['#ffffff','#f4b6c2','#f2d38a','#ffffff','#e98fa3']:['#e07a8f','#f2c14e','#6aa7c9','#7bc4a0','#c45f7a'])[Math.floor(rnd(0,5))]};
+}
+if (!RM) requestAnimationFrame(frame);
+
+// ---------------- music: recordings for the wedding, Christmas and New Year's (looped);
+// Happy Birthday (public-domain tune) on the small synthesizer
+const TRACKS = {wed:'audio/wedding.mp3', xmas:'audio/christmas.mp3', ny:'audio/newyear.mp3'};
+const AUD = new Audio(); AUD.loop = true; AUD.preload = 'none'; AUD.volume = .8;
+const SONGS = {
+ bday: [
+  {bpm:116, bells:0, m:'G4 .75 G4 .25 A4 1 G4 1 C5 1 B4 2 G4 .75 G4 .25 A4 1 G4 1 D5 1 C5 2 G4 .75 G4 .25 G5 1 E5 1 C5 1 B4 1 A4 1 F5 .75 F5 .25 E5 1 C5 1 D5 1 C5 3', b:'C G G C C F C C', beats:3, pick:1},
+ ],
+ xmas: [
+  {bpm:150, bells:1, m:'E4 1 E4 1 E4 2 E4 1 E4 1 E4 2 E4 1 G4 1 C4 1.5 D4 .5 E4 4 F4 1 F4 1 F4 1.5 F4 .5 F4 1 E4 1 E4 1 E4 .5 E4 .5 E4 1 D4 1 D4 1 E4 1 D4 2 G4 2 E4 1 E4 1 E4 2 E4 1 E4 1 E4 2 E4 1 G4 1 C4 1.5 D4 .5 E4 4 F4 1 F4 1 F4 1.5 F4 .5 F4 1 E4 1 E4 1 E4 .5 E4 .5 G4 1 G4 1 F4 1 D4 1 C4 4', b:'C C C C F C G G C C C C F C G C', beats:4},
+  {bpm:126, bells:0, m:'G4 1.5 F4 .5 E4 1 D4 1 C4 1 D4 1 E4 1 C4 1 D4 .5 E4 .5 F4 .5 D4 .5 E4 1.5 D4 .5 C4 1 B3 1 C4 2 G4 1.5 F4 .5 E4 1 D4 1 C4 1 D4 1 E4 1 C4 1 D4 .5 E4 .5 F4 .5 D4 .5 E4 1.5 D4 .5 C4 1 B3 1 C4 2 D4 1.5 E4 .5 F4 1 D4 1 E4 1.5 F4 .5 G4 1 D4 1 E4 .5 F#4 .5 G4 1 A4 .5 B4 .5 C5 1 B4 1 A4 1 G4 2 G4 1.5 F4 .5 E4 1 D4 1 C4 1 D4 1 E4 1 C4 1 A4 .5 A4 .5 A4 .5 A4 .5 G4 1.5 F4 .5 E4 1 D4 1 C4 2', b:'C C G C C C G C G C D G C C F C', beats:4},
+  {bpm:168, bells:1, m:'G4 1 C5 1 C5 .5 D5 .5 C5 .5 B4 .5 A4 1 A4 1 A4 1 D5 1 D5 .5 E5 .5 D5 .5 C5 .5 B4 1 G4 1 G4 1 E5 1 E5 .5 F5 .5 E5 .5 D5 .5 C5 1 A4 1 G4 .5 G4 .5 A4 1 D5 1 B4 1 C5 3', b:'G C F D G E A F C', beats:3, pick:1},
+ ],
+ wed: [
+  {bpm:72, bells:0, m:'C4 1 F4 .75 F4 .25 F4 2 C4 1 G4 .75 E4 .25 F4 2 C4 1 F4 .75 Bb4 .25 Bb4 1 A4 .75 G4 .25 F4 .75 E4 .25 F4 .75 G4 .25 F4 2 C4 1 F4 .75 F4 .25 F4 2 C4 1 G4 .75 E4 .25 F4 2 C4 1 F4 .75 Bb4 .25 A4 1 G4 .75 F4 .25 E4 .75 D4 .25 E4 .75 F4 .25 C4 2', b:'F C F F F C F C', beats:4, pick:1, root:{F:'F2',C:'C3',G:'G2'}},
+  {bpm:112, bells:0, m:'E4 1 E4 1 F4 1 G4 1 G4 1 F4 1 E4 1 D4 1 C4 1 C4 1 D4 1 E4 1 E4 1.5 D4 .5 D4 2 E4 1 E4 1 F4 1 G4 1 G4 1 F4 1 E4 1 D4 1 C4 1 C4 1 D4 1 E4 1 D4 1.5 C4 .5 C4 2', b:'C G C G C G C G', beats:4},
+ ],
+ ny: [
+  {bpm:84, bells:0, m:'G3 1 C4 1.5 C4 .5 C4 1 E4 1 D4 1.5 C4 .5 D4 1 E4 .5 D4 .5 C4 1.5 C4 .5 E4 1 G4 1 A4 3 A4 1 G4 1.5 E4 .5 E4 1 C4 1 D4 1.5 C4 .5 D4 1 E4 .5 D4 .5 C4 1.5 A3 .5 A3 1 G3 1 C4 3 A4 1 G4 1.5 E4 .5 E4 1 C4 1 D4 1.5 C4 .5 D4 1 A4 1 G4 1.5 E4 .5 E4 1 G4 1 A4 3 C5 1 G4 1.5 E4 .5 E4 1 C4 1 D4 1.5 C4 .5 D4 1 E4 .5 D4 .5 C4 1.5 A3 .5 A3 1 G3 1 C4 4', b:'G C G C F C G F C C G C F C G F C', beats:4, pick:1},
+ ]
+};
+const NOTE = n => { const m = n.match(/^([A-G])(#|b)?(\d)$/); const i = {C:0,D:2,E:4,F:5,G:7,A:9,B:11}[m[1]] + (m[2]==='#'?1:m[2]==='b'?-1:0); return 440*Math.pow(2,(i + (Number(m[3])+1)*12 - 69)/12); };
+const ROOT = {C:'C3',D:'D3',E:'E3',F:'F3',G:'G2',A:'A2',B:'B2'};
+let AC=null, playing=false, musicOn=true, musicKind=null, schedT=0, songI=0, timer=null, master=null;
+function tone(f, t, d, type, g){ const o=AC.createOscillator(), v=AC.createGain(); o.type=type; o.frequency.value=f; v.gain.setValueAtTime(0,t); v.gain.linearRampToValueAtTime(g,t+.01); v.gain.exponentialRampToValueAtTime(.0008,t+d); o.connect(v).connect(master); o.start(t); o.stop(t+d+.05); }
+function bell(f, t, d){ tone(f,t,d*1.6,'sine',.18); tone(f*2,t,d*.8,'sine',.05); tone(f*3.01,t,d*.4,'triangle',.02); }
+function jingle(t){ const len=.09, b=AC.createBuffer(1,AC.sampleRate*len,AC.sampleRate), ch=b.getChannelData(0); for(let i=0;i<ch.length;i++) ch[i]=(Math.random()*2-1)*Math.pow(1-i/ch.length,3);
+ const s=AC.createBufferSource(), hp=AC.createBiquadFilter(), g=AC.createGain(); hp.type='highpass'; hp.frequency.value=7000; g.gain.value=.06; s.buffer=b; s.connect(hp).connect(g).connect(master); s.start(t); }
+function queueSong(song, t0){
+ const beat = 60/song.bpm, tok = song.m.split(' '); let t=t0;
+ for (let i=0;i<tok.length;i+=2){ const d=Number(tok[i+1])*beat; bell(NOTE(tok[i]), t, Math.max(.35,d)); t+=d; }
+ const roots = song.b.split(' '), bar = song.beats*beat; let tb = t0 + (song.pick||0)*beat;
+ roots.forEach((r,i)=>{ for(let k=0;k<song.beats;k++){ tone(NOTE(ROOT[r]), tb+i*bar+k*beat, beat*.9, 'triangle', k===0?.09:.05); if(song.bells && k%1===0){ jingle(tb+i*bar+k*beat); jingle(tb+i*bar+(k+.5)*beat); } } });
+ return t + beat;
+}
+// Browsers only allow sound after the visitor has touched the page, so if it's held back, the music starts
+// on the first tap, click or key press anywhere (except the music button itself, which turns it off).
+const touched = () => !navigator.userActivation || navigator.userActivation.hasBeenActive;
+function startMusic(){
+ if (!musicKind || !musicOn || playing || $('music').hidden) return;
+ if (TRACKS[musicKind]){
+  playing = true;
+  if (!AUD.src.endsWith(TRACKS[musicKind])) AUD.src = TRACKS[musicKind];
+  const pr = AUD.play(); if (pr && pr.catch) pr.catch(() => { playing = false; });
+  return;
+ }
+ if (!touched()) return;   // the synthesizer waits for the first touch
+ try { AC = AC || new (window.AudioContext||window.webkitAudioContext)(); } catch(e){ return; }
+ AC.resume(); master = AC.createGain(); master.gain.value = .55; master.connect(AC.destination);
+ playing = true; songI = 0; schedT = AC.currentTime + .1;
+ const tick = () => { if (!playing) return; if (schedT - AC.currentTime < 2){ const list=SONGS[musicKind]; schedT = queueSong(list[songI % list.length], schedT) + .6; songI++; } };
+ tick(); timer = setInterval(tick, 500);
+}
+function stopMusic(){ playing=false; clearInterval(timer); try{ AUD.pause(); }catch(e){} if (master){ try{ master.gain.setTargetAtTime(0, AC.currentTime, .08); }catch(e){} master=null; } }
+$('music').addEventListener('click', () => { musicOn = !musicOn; musicOn ? startMusic() : stopMusic(); draw(curT()); });
+const firstTouch = e => { if (e.target && e.target.closest && e.target.closest('#music')) return; if (musicOn && !playing) startMusic(); };
+for (const ev of ['pointerdown', 'keydown', 'touchend']) addEventListener(ev, firstTouch, true);
+
+// ---------------- day chips, slider, modes
+// UNLOCK = true lets anyone move into the future (troubleshooting). Set to false for rewind-only.
+const UNLOCK = false;
+let mode = 'live', fixedT = 0, dragging = false, selDay = null;
+const curT = () => mode==='live' ? Date.now() : (UNLOCK ? fixedT : Math.min(fixedT, Date.now()));
+const goT = T => { if (UNLOCK ? Math.abs(T - Date.now()) < 6e4 : T >= Date.now() - 6e4) { mode = 'live'; } else { mode = 'replay'; fixedT = T; } draw(curT()); };
+$('days').innerHTML = DAYS.map(d => `<button class="d" data-i="${d.i}" aria-disabled="false">${SPECIAL[d.i]?`<i>${SPECIAL[d.i]}</i>`:''}${d.wd}<b>${d.n}</b></button>`).join('');
+$('days').addEventListener('click', ev => { const b = ev.target.closest('.d'); if (!b) return; const i=+b.dataset.i; selDay=i;
+ const z = tzOfDay(i), first = EV.find(e => dayIdx(e.u, e.z) === i && e.u >= U(new Date(DAY0+i*864e5).toISOString().slice(0,10),'09:00',z)) ;
+ const nowI = dayIdx(Date.now(), z);
+ if (b.classList.contains('lock')) return;
+ goT(nowI === i ? Date.now() : first ? first.u + 6e4 : U(new Date(DAY0+i*864e5).toISOString().slice(0,10),'12:00',z)); });
+$('slider').addEventListener('input', () => { dragging = true; const s=S; const i = s && !s.pre && !s.post ? dayIdx(curT(), s.z) : (selDay ?? 0); const z = tzOfDay(i);
+ const T = U(new Date(DAY0+i*864e5).toISOString().slice(0,10),'00:00',z) + (+$('slider').value)*6e4; goT(T); });
+$('slider').addEventListener('change', () => { dragging = false; });
+$('live').addEventListener('click', () => { mode='live'; draw(curT()); });
+document.addEventListener('keydown', e => { if (e.key==='Escape') closeSheet(); });
+
+// ---------------- sheets: schedule, stats, recap
+const openSheet = (t, html) => { $('shT').textContent = t; $('shB').innerHTML = html; $('sheet').classList.add('open'); $('shX').focus(); };
+const closeSheet = () => $('sheet').classList.remove('open');
+$('shX').addEventListener('click', closeSheet); $('sheet').addEventListener('click', e => { if (e.target.id==='sheet') closeSheet(); });
+$('bsched').addEventListener('click', () => {
+ const T=curT(), s=S, i = s.post ? 12 : Math.max(-2, dayIdx(T, s.z)), d=DAYS.find(x=>x.i===i);
+ const evs = EV.filter(e => dayIdx(e.u, e.z) === i && (UNLOCK || e.u <= Date.now())), more = !UNLOCK && EV.some(e => dayIdx(e.u, e.z) === i && e.u > Date.now());
+ const cur = s.e;
+ openSheet(`${d.wd}, ${d.mo===11?'Dec':'Jan'} ${d.n}` + (SPECIAL[i]?' '+SPECIAL[i]:''),
+  evs.map(e => `<button class="ev${e===cur?' cur':''}" data-u="${e.u}"><span class="t">${fmtT(e.u,e.z)}</span><span>${ESC(e.title)}<small>${ESC(e.place)}${e.leg?' · until '+fmtT(e.endU,e.ez):''}</small></span></button>`).join('') + (evs.length ? '' : '<p class="note">Nothing yet. Check back soon!</p>') + (more ? '<p class="note">More to come… no peeking ahead!</p>' : '') + '<p class="note">Times are local to where they are. Tap a stop to replay it.</p>');
+ $('shB').querySelectorAll('.ev').forEach(b => b.addEventListener('click', () => { closeSheet(); goT(+b.dataset.u + 6e4); }));
+});
+function stats(T){
+ let mi=0, fl=0, tr=0, cr=0; const by={plane:0,train:0,car:0}; const cities=new Set(), countries=new Set(['USA']);
+ for (const e of EV){ if (e.u > T) break;
+  if (e.leg){ const L=GEO.legs[e.leg], p=Math.min(1,(T-e.u)/(e.endU-e.u)); mi += L.mi*p; by[L.mode==='carwhite'?'car':L.mode] += L.mi*p; if (L.mode==='plane') fl++; else if (L.mode==='train') tr++; else cr++; if (T>=e.endU && PL[e.x.to]) cities.add(PL[e.x.to].city); }
+  else if (PL[e.scene]) cities.add(PL[e.scene].city);
+ }
+ cities.delete('Chicago');
+ const cc={Cincinnati:'USA',Vienna:'Austria',Salzburg:'Austria',Munich:'Germany',Guincho:'Portugal',Sintra:'Portugal',Lisbon:'Portugal','Óbidos':'Portugal','Fátima':'Portugal',Porto:'Portugal',Toronto:'Canada'};
+ cities.forEach(c => cc[c] && countries.add(cc[c]));
+ return {mi:Math.round(mi), fl, tr, cr, by:{plane:Math.round(by.plane),train:Math.round(by.train),car:Math.round(by.car)}, cities:[...cities], countries:[...countries]};
+}
+$('bstats').addEventListener('click', () => { const st = stats(curT());
+ openSheet('Trip stats so far', `<div class="stats"><div class="stat"><b>${st.mi.toLocaleString()}</b><span>miles traveled</span></div><div class="stat"><b>${st.countries.length}</b><span>countries · ${ESC(st.countries.join(', '))}</span></div>
+ <div class="stat"><b>${st.cities.length}</b><span>places visited</span></div><div class="stat"><b>${st.fl}</b><span>flights</span></div><div class="stat"><b>${st.tr}</b><span>train rides</span></div><div class="stat"><b>${st.cr}</b><span>car rides</span></div></div>
+ <p class="note">${st.cities.length ? 'So far: ' + ESC(st.cities.join(' · ')) : 'The adventure hasn’t started yet.'}</p>`); });
+$('brecap').addEventListener('click', async () => {
+ const map = await svgText('map-europe'), lines = GEO.recap.map(r => `<path d="${pathD(r.pts)}" fill="none" stroke="#7a2e3a" stroke-width="${r.mode==='plane'?2.5:3.2}" ${r.mode==='plane'?'stroke-dasharray="3 5"':''} stroke-linecap="round" stroke-linejoin="round"/>`).join('');
+ const st = stats(HOME);
+ openSheet('The whole trip', `<svg viewBox="${GEO.recapVB.join(' ')}" style="width:100%;border-radius:16px;display:block">${map}${lines}</svg>
+ <div class="stats" style="margin-top:10px"><div class="stat"><b>${st.mi.toLocaleString()}</b><span>miles</span></div><div class="stat"><b>13</b><span>days</span></div><div class="stat"><b>${st.fl}</b><span>flights</span></div><div class="stat"><b>${st.tr}</b><span>trains</span></div></div>
+ <p class="note">Chicago → Vienna → Salzburg → Munich → Guincho → Sintra → Óbidos → Fátima → Porto → Lisbon → Toronto → Chicago. Tap any day below the map to relive it.</p>`); });
+
+// ---------------- closing screen
+let endSeen = false;
+const FUN = [['13','Strudels &amp; Schnitzels eaten'],['47','Attempts at German (every “Danke” counts)'],['2','Attempts at Portuguese'],['20','Christmas markets conquered'],
+ ['6','Times lost in Alfama’s alleys'],['12','Glasses of port “tasted” (a responsible 12)'],['287,000','Steps walked (collectively)'],['1','Midnight kiss']];
+function showEnd(){
+ const st = stats(CLOSE), f = n => n.toLocaleString();
+ $('estats').innerHTML = `<div class="stat big"><b>${f(st.mi)}</b><span>miles traveled together</span></div>
+  <div class="stat"><b>${f(st.by.plane)}</b><span>miles by plane · ${st.fl} flights</span></div><div class="stat"><b>${f(st.by.train)}</b><span>miles by train · ${st.tr} rides</span></div>
+  <div class="stat"><b>${f(st.by.car)}</b><span>miles by car · ${st.cr} rides</span></div><div class="stat"><b>15</b><span>days, Dec 19 to Jan 2</span></div>
+  <div class="stat"><b>${st.countries.length}</b><span>countries · ${ESC(st.countries.join(', '))}</span></div><div class="stat"><b>${st.cities.length}</b><span>places · ${ESC(st.cities.join(', '))}</span></div>
+  <p class="efun">Totally unofficial stats</p>
+  ${FUN.map(([n,l]) => `<div class="stat fun"><b>${n}</b><span>${l}</span></div>`).join('')}`;
+ $('end').hidden = false;
+}
+const endCheck = () => { if (curT() < CLOSE) endSeen = false; if (curT() >= CLOSE && !endSeen) { if ($('end').hidden) showEnd(); } else $('end').hidden = true; };
+$('eclose').addEventListener('click', () => { endSeen = true; $('end').hidden = true; });
+$('erelive').addEventListener('click', () => { endSeen = false; $('end').hidden = true; goT(U('2026-12-19','17:00',-5) + 6e4); endCheck(); });
+$('eroute').addEventListener('click', () => { endSeen = true; $('end').hidden = true; $('brecap').click(); });
+$('live').addEventListener('click', () => { endSeen = false; });
+$('bsched2').addEventListener('click', () => $('bsched').click());
+$('bstats2').addEventListener('click', () => $('bstats').click());
+$('dl').addEventListener('click', () => $('days').scrollBy({left:-188}));
+$('dr').addEventListener('click', () => $('days').scrollBy({left:188}));
+const arrows = () => { const d=$('days'); $('dl').disabled = d.scrollLeft < 4; $('dr').disabled = d.scrollLeft + d.clientWidth > d.scrollWidth - 4; };
+$('days').addEventListener('scroll', arrows); setTimeout(arrows, 400);
+// ---------------- go
+draw(curT()); endCheck();
+setInterval(() => { endCheck(); if (mode==='live') draw(Date.now()); }, 1000);
+setTimeout(() => { const on = $('days').querySelector('.d.on'); if (on) on.scrollIntoView({inline:'center', block:'nearest'}); }, 300);
+}
+</script>
+</body>
+</html>
